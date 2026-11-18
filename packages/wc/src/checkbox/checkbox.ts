@@ -221,11 +221,6 @@ export class Checkbox extends BaseCheckbox implements CheckboxProperties {
   }
 
   override handleKeyDown(event: KeyboardEvent): void {
-    if (event.key === "Enter") {
-      this.internals.form?.requestSubmit();
-      return;
-    }
-
     this.#isSpaceClick = event.key === " ";
     super.handleKeyDown(event);
   }

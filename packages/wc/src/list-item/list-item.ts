@@ -7,6 +7,7 @@ import { InteractionMixin } from "../interaction/interaction-mixin.js";
 import type { InteractionDirection } from "../interaction/types.js";
 import { InternalsMixin } from "../internals-mixin/internals-mixin.js";
 import { PASS_THROUGH_LINK_PROPS } from "../link/constants.js";
+import { handleKeyboardClickEvent } from "../utils/keyboard.js";
 import { isSlotted } from "../utils/slots.js";
 import styles from "./list-item-styles.js";
 import type { ListItemProperties, ListItemShape } from "./types.js";
@@ -176,8 +177,11 @@ export class ListItem extends BaseListItem implements ListItemProperties {
     `;
   }
 
-  protected renderButton(): TemplateResult {
-    let tabIndex = 0;
+  protected renderButton(
+    role: "button" | "option" | "menuitem" = "button",
+  ): TemplateResult {
+    // only the button role starts with a tabIndex of 0
+    let tabIndex = role === "button" ? 0 : -1;
     let ariaDisabled: "true" | undefined;
     let ariaSelected: "true" | "false" | undefined;
     if (this.disabled) {
@@ -193,7 +197,7 @@ export class ListItem extends BaseListItem implements ListItemProperties {
       <div
         aria-disabled=${ifDefined(ariaDisabled)}
         aria-selected=${ifDefined(ariaSelected)}
-        role="button"
+        role="${role}"
         class="state-layer-target"
         tabindex=${tabIndex}
         @click=${this.handleButtonClick}
@@ -213,24 +217,11 @@ export class ListItem extends BaseListItem implements ListItemProperties {
   }
 
   protected handleButtonKeyDown(event: KeyboardEvent): void {
-    if (event.key !== "Enter" && event.key !== " ") {
-      return;
-    }
-
-    // do not scroll the page
-    if (event.key === " ") {
-      event.preventDefault();
-    }
-
-    // since I won't remember this, for some reason `this.click()` won't work
-    // like how it did for React so a new event must be dispatched.
-    this.dispatchEvent(
-      new MouseEvent("click", {
-        bubbles: true,
-        composed: true,
-        cancelable: true,
-      }),
-    );
+    handleKeyboardClickEvent({
+      event,
+      target: this,
+      disabled: this.isDisabled(),
+    });
   }
 
   #handleSlotChange(event: Event): void {

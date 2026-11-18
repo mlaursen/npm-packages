@@ -177,11 +177,6 @@ export class Radio extends BaseRadio implements RadioProperties {
   }
 
   override handleKeyDown(event: KeyboardEvent): void {
-    if (event.key === "Enter") {
-      this.internals.form?.requestSubmit();
-      return;
-    }
-
     this.#isSpaceClick = event.key === " ";
     super.handleKeyDown(event);
   }

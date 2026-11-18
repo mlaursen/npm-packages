@@ -3,6 +3,7 @@ import { property } from "lit/decorators.js";
 
 import { InternalsMixin } from "../internals-mixin/internals-mixin.js";
 import type { LitConstructor } from "../types.js";
+import { handleKeyboardClickEvent } from "../utils/keyboard.js";
 import type {
   AriaMixinProperties,
   AriaRole,
@@ -71,24 +72,12 @@ export function AriaMixin<
     }
 
     handleKeyDown(event: KeyboardEvent): void {
-      if (event.key !== "Enter" && event.key !== " ") {
-        return;
-      }
-
-      // do not scroll the page
-      if (event.key === " ") {
-        event.preventDefault();
-      }
-
-      // since I won't remember this, for some reason `this.click()` won't work
-      // like how it did for React so a new event must be dispatched.
-      this.dispatchEvent(
-        new MouseEvent("click", {
-          bubbles: true,
-          composed: true,
-          cancelable: true,
-        }),
-      );
+      handleKeyboardClickEvent({
+        event,
+        target: this,
+        disabled: this.isDisabled(),
+        internals: this.internals,
+      });
     }
   }
 

@@ -135,11 +135,6 @@ export class Switch extends BaseSwitch implements SwitchProperties {
   }
 
   override handleKeyDown(event: KeyboardEvent): void {
-    if (event.key === "Enter") {
-      this.internals?.form?.requestSubmit();
-      return;
-    }
-
     super.handleKeyDown(event);
   }
 

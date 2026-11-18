@@ -16,6 +16,7 @@ import { InteractionMixin } from "../interaction/interaction-mixin.js";
 import { PASS_THROUGH_LINK_PROPS } from "../link/constants.js";
 import { MarginMixin } from "../margin/margin-mixin.js";
 import { PaletteMixin } from "../palette/palette-mixin.js";
+import { handleKeyboardClickEvent } from "../utils/keyboard.js";
 import styles from "./card-styles.js";
 import type { CardProperties, CardShape, CardVariant } from "./types.js";
 
@@ -204,30 +205,17 @@ export class Card extends BaseCard implements CardProperties {
   }
 
   #handleButtonClick(event: MouseEvent): void {
-    if (this.disabled) {
+    if (this.isDisabled()) {
       event.preventDefault();
       event.stopPropagation();
     }
   }
 
   #handleButtonKeyDown(event: KeyboardEvent): void {
-    if (event.key !== "Enter" && event.key !== " ") {
-      return;
-    }
-
-    // do not scroll the page
-    if (event.key === " ") {
-      event.preventDefault();
-    }
-
-    // since I won't remember this, for some reason `this.click()` won't work
-    // like how it did for React so a new event must be dispatched.
-    this.dispatchEvent(
-      new MouseEvent("click", {
-        bubbles: true,
-        composed: true,
-        cancelable: true,
-      }),
-    );
+    handleKeyboardClickEvent({
+      event,
+      target: this,
+      disabled: this.isDisabled(),
+    });
   }
 }
