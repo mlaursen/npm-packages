@@ -60,7 +60,9 @@ export class Skeleton extends LitElement implements SkeletonProperties {
   static override styles = styles;
   static readonly elementName: string = "mwc-skeleton";
 
-  @property({ type: Boolean, reflect: true })
+  // NOTE: This cannot be reflected since `?active=${this.loading}` would not
+  // remove the property
+  @property({ type: Boolean })
   active = true;
 
   @property({ reflect: true })
