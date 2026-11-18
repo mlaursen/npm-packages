@@ -87,8 +87,8 @@ export class AsyncButton extends Button implements AsyncButtonProperties {
   #setAriaDisabled = false;
   #setDisabled = false;
 
-  protected override willUpdate(changed: PropertyValues): void {
-    super.willUpdate(changed);
+  protected override updated(changed: PropertyValues): void {
+    super.updated(changed);
 
     if (changed.has("pending") || changed.has("asyncDisabledVariant")) {
       if (this.#setDisabled && this.asyncDisabledVariant !== "disabled") {

@@ -64,8 +64,8 @@ export class Progress extends BaseStyledProgress implements ProgressProperties {
     this.#updateInternals();
   }
 
-  protected override willUpdate(changed: PropertyValues): void {
-    super.willUpdate(changed);
+  protected override updated(changed: PropertyValues): void {
+    super.updated(changed);
 
     if (changed.has("min") || changed.has("max") || changed.has("value")) {
       this.#updateInternals();

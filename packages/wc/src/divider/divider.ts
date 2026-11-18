@@ -44,7 +44,8 @@ export class Divider extends LitElement implements DividerProperties {
     this.#updateProperties();
   }
 
-  protected override willUpdate(changed: PropertyValues): void {
+  protected override updated(changed: PropertyValues): void {
+    super.updated(changed);
     if (changed.has("size") || changed.has("stretch")) {
       this.#updateProperties();
     }

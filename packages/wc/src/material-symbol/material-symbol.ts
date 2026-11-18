@@ -62,7 +62,9 @@ export class MaterialSymbol extends Icon implements MaterialSymbolProperties {
     }
   }
 
-  protected override willUpdate(changed: PropertyValues): void {
+  protected override updated(changed: PropertyValues): void {
+    super.updated(changed);
+
     for (const property of LIVE_STYLE_PROPERTIES) {
       if (changed.has(property)) {
         this.#updateProperty(property);

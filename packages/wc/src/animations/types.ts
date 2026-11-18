@@ -27,16 +27,6 @@ export type AnimationList = readonly [
 
 export interface AnimatedElementProperties {
   /**
-   * This is a protected property that can be used to check if the animated
-   * element has been updated at least once. The main use-case is if a
-   * component should only animate after the first change and not initial
-   * render.
-   *
-   * @readonly
-   */
-  _initialized: boolean;
-
-  /**
    * This function should be overridden in the custom element that should
    * animate by providing the valid animation list.
    *

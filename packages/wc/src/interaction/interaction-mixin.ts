@@ -62,14 +62,12 @@ export function InteractionMixin<T extends StylableLitElement>(
     #animation?: Animation;
     #animationController?: AbortController;
 
-    override willUpdate(changed: PropertyValues): void {
+    protected override updated(changed: PropertyValues): void {
+      super.updated(changed);
+
       if (changed.has("disabled") && !disableTabIndex) {
         this.tabIndex = this.disabled ? -1 : 0;
       }
-    }
-
-    protected override updated(changed: PropertyValues): void {
-      super.updated(changed);
 
       if (changed.has("disableRipple") || changed.has("disabled")) {
         this.#bindRippleHandlers(!this.disableRipple && !this.isDisabled());

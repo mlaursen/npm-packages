@@ -1,11 +1,9 @@
-import type { PropertyValues } from "lit";
-
 import type { LitConstructor } from "../types.js";
 import { animate } from "./animate.js";
 import type {
+  AnimatedElementProperties,
   AnimationList,
   BaseAnimationOptions,
-  AnimatedElementProperties,
 } from "./types.js";
 
 /**
@@ -24,14 +22,7 @@ export function AnimateMixin<T extends LitConstructor>(
     extends Base
     implements AnimatedElementProperties
   {
-    _initialized = false;
     #animationController: AbortController | null = null;
-
-    protected override firstUpdated(changed: PropertyValues): void {
-      super.firstUpdated(changed);
-
-      this._initialized = true;
-    }
 
     override disconnectedCallback(): void {
       super.disconnectedCallback();

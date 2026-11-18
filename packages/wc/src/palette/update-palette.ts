@@ -335,7 +335,9 @@ export class UpdatePalette
     }
   }
 
-  protected override willUpdate(changed: PropertyValues): void {
+  protected override updated(changed: PropertyValues): void {
+    super.updated(changed);
+
     const root = changed.get("root");
     if (
       changed.has("root") &&

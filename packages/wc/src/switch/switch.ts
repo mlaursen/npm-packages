@@ -73,19 +73,12 @@ export class Switch extends BaseSwitch implements SwitchProperties {
 
   #isSpaceClick = false;
 
-  protected override willUpdate(changed: PropertyValues): void {
-    super.willUpdate(changed);
-
-    if (changed.has("checked")) {
-      // see checkbox and radio comments
-      this.toggleAttribute("selected", this.checked);
-    }
-  }
-
   protected override updated(changed: PropertyValues): void {
     super.updated(changed);
 
     if (changed.has("checked")) {
+      // see checkbox and radio comments
+      this.toggleAttribute("selected", this.checked);
       this.setValue(this.checked ? this.value : null);
     }
   }

@@ -51,6 +51,8 @@ export function OpenCloseAnimateMixin<T extends LitConstructor>(
 
     @property({ type: Boolean, reflect: true })
     closing = false;
+
+    #initialized = false;
     #connectedResolvers = Promise.withResolvers<undefined>();
 
     override connectedCallback(): void {
@@ -59,18 +61,19 @@ export function OpenCloseAnimateMixin<T extends LitConstructor>(
       this.#connectedResolvers.resolve(void 0);
     }
 
-    protected override willUpdate(changed: PropertyValues): void {
-      super.willUpdate(changed);
+    protected override updated(changed: PropertyValues): void {
+      super.updated(changed);
 
       if (changed.has("open")) {
         if (this.open) {
           this.show();
-        } else if (this._initialized) {
+        } else if (this.#initialized) {
           // do not go through the closing flow with animations until it has been
           // opened at least once
           this.close();
         }
       }
+      this.#initialized = true;
     }
 
     override disconnectedCallback(): void {
@@ -113,7 +116,7 @@ export function OpenCloseAnimateMixin<T extends LitConstructor>(
 
     async show(options: BaseAnimationOptions = {}): Promise<void> {
       // do not animate if not yet initialized by default
-      const { animate = this._initialized } = options;
+      const { animate = this.#initialized } = options;
       this.closing = false;
       this.opening = true;
 

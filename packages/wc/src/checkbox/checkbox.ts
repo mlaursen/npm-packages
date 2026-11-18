@@ -1,5 +1,5 @@
 import type { PropertyValues, TemplateResult } from "lit";
-import { LitElement, html, isServer } from "lit";
+import { LitElement, html } from "lit";
 import { property, query } from "lit/decorators.js";
 
 import { AnimateMixin } from "../animations/animate-mixin.js";
@@ -106,6 +106,7 @@ export class Checkbox extends BaseCheckbox implements CheckboxProperties {
   _longMark?: HTMLElement;
 
   #reset = false;
+  #initialized = false;
   #isSpaceClick = false;
 
   getCheckedAnimation: GetAnimationMap<AnimateCheckboxElementMap> = () =>
@@ -115,12 +116,8 @@ export class Checkbox extends BaseCheckbox implements CheckboxProperties {
   getIndeterminateAnimation: GetAnimationMap<AnimateCheckboxElementMap> = () =>
     DEFAULT_CHECKBOX_INDETERMINATE_ANIMATION;
 
-  protected override willUpdate(changed: PropertyValues): void {
-    super.willUpdate(changed);
-
-    if (isServer) {
-      return;
-    }
+  protected override updated(changed: PropertyValues): void {
+    super.updated(changed);
 
     if (changed.has("checked") || changed.has("indeterminate")) {
       // using the `selected` attribute for the checked state so that a global
@@ -128,17 +125,15 @@ export class Checkbox extends BaseCheckbox implements CheckboxProperties {
       // be set with `this.hasAttribute("checked")`
       this.toggleAttribute("checked", this.checked);
       this.toggleAttribute("checked-indeterminate", this.indeterminate);
-      this._animate({ animate: this._initialized && !this.#reset });
+      this._animate({ animate: this.#initialized && !this.#reset });
       this.#reset = false;
     }
-  }
-
-  protected override updated(changed: PropertyValues): void {
-    super.updated(changed);
 
     if (changed.has("checked")) {
       this.setValue(this.checked ? this.value : null);
     }
+
+    this.#initialized = true;
   }
 
   override render(): TemplateResult {

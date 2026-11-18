@@ -56,16 +56,12 @@ export function FormValidationMixin<
       this.form?.addEventListener("reset", this.#handleReset);
     }
 
-    protected override willUpdate(changed: PropertyValues): void {
-      super.willUpdate(changed);
+    protected override updated(changed: PropertyValues): void {
+      super.updated(changed);
 
       if (updateInternalsAttributes.some((attr) => changed.has(attr))) {
         this.updateInternals();
       }
-    }
-
-    protected override updated(changed: PropertyValues): void {
-      super.updated(changed);
 
       const validators = this.#getValidators();
       const attributes = new Set<string>();

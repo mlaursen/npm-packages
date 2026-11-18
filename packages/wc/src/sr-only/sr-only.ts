@@ -34,7 +34,7 @@ export class SrOnly extends LitElement implements SrOnlyProperties {
   });
   #beforeSetMedia = this.active;
 
-  protected override willUpdate(changed: PropertyValues): void {
+  protected override updated(changed: PropertyValues): void {
     super.updated(changed);
 
     if (changed.has("active")) {

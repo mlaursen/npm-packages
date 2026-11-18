@@ -384,10 +384,6 @@ export class TextField extends BaseTextField implements TextFieldProperties {
     if (changed.has("value") || changed.has("focusVisible")) {
       this.floating = !!this.value || this.focusVisible;
     }
-
-    if (changed.has("_hasLabel")) {
-      this.toggleAttribute("has-label", this._hasLabel);
-    }
   }
 
   protected override updated(changed: PropertyValues): void {
@@ -395,6 +391,10 @@ export class TextField extends BaseTextField implements TextFieldProperties {
 
     if (changed.has("value")) {
       this.setValue(this.value);
+    }
+
+    if (changed.has("_hasLabel")) {
+      this.toggleAttribute("has-label", this._hasLabel);
     }
   }
 

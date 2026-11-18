@@ -1,5 +1,5 @@
 import type { PropertyValues, TemplateResult } from "lit";
-import { LitElement, html, isServer } from "lit";
+import { LitElement, html } from "lit";
 import { property } from "lit/decorators.js";
 
 import { MarginMixin } from "../margin/margin-mixin.js";
@@ -98,12 +98,8 @@ export class Box extends BaseBox implements BoxProperties {
     this.#updateGridColumns();
   }
 
-  protected override willUpdate(changed: PropertyValues): void {
-    super.willUpdate(changed);
-
-    if (isServer) {
-      return;
-    }
+  protected override updated(changed: PropertyValues): void {
+    super.updated(changed);
 
     if (changed.has("grid")) {
       this.#updateGridColumns();

@@ -1,5 +1,5 @@
 import type { PropertyValues, TemplateResult } from "lit";
-import { LitElement, html, isServer } from "lit";
+import { LitElement, html } from "lit";
 import { property, query } from "lit/decorators.js";
 
 import { AnimateMixin } from "../animations/animate-mixin.js";
@@ -93,31 +93,24 @@ export class Radio extends BaseRadio implements RadioProperties {
     DEFAULT_RADIO_UNCHECKED_ANIMATION;
 
   #reset = false;
+  #initialized = false;
   #isSpaceClick = false;
-
-  protected override willUpdate(changed: PropertyValues): void {
-    super.willUpdate(changed);
-
-    if (isServer) {
-      return;
-    }
-
-    if (changed.has("checked")) {
-      // using the `selected` attribute for the checked state so that a global
-      // class (`.checked`) doesn't conflict and the initial checked state can
-      // be set with `this.hasAttribute("checked")`
-      this.toggleAttribute("selected", this.checked);
-      this._animate({ animate: this._initialized && !this.#reset });
-      this.#reset = false;
-    }
-  }
 
   override updated(changed: PropertyValues): void {
     super.updated(changed);
 
     if (changed.has("checked")) {
       this.setValue(this.checked ? this.value : null);
+
+      // using the `selected` attribute for the checked state so that a global
+      // class (`.checked`) doesn't conflict and the initial checked state can
+      // be set with `this.hasAttribute("checked")`
+      this.toggleAttribute("selected", this.checked);
+      this._animate({ animate: this.#initialized && !this.#reset });
+      this.#reset = false;
     }
+
+    this.#initialized = true;
   }
 
   override render(): TemplateResult {

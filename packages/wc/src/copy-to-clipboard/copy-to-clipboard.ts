@@ -76,7 +76,7 @@ export class CopyToClipboard
     this.addEventListener("click", this.#handleClick);
   }
 
-  protected override willUpdate(changed: PropertyValues): void {
+  protected override updated(changed: PropertyValues): void {
     super.updated(changed);
 
     if (changed.has("hiddenMedia")) {

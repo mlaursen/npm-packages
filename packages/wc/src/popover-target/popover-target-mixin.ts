@@ -72,16 +72,17 @@ export function PopoverTargetMixin<T extends StylableLitElement>(
     protected override willUpdate(changed: PropertyValues): void {
       super.willUpdate(changed);
 
-      if (!changed.has("_hasPopoverTarget")) {
-        return;
+      if (changed.has("_hasPopoverTarget")) {
+        this.popoverArea = this._hasPopoverTarget;
       }
-
-      this.popoverArea = this._hasPopoverTarget;
-      this.#bindTargetHandlers(this.isPopoverEnabled());
     }
 
     override updated(changed: PropertyValues): void {
       super.updated(changed);
+
+      if (changed.has("_hasPopoverTarget")) {
+        this.#bindTargetHandlers(this.isPopoverEnabled());
+      }
 
       if (
         !changed.has("popoverType") &&
