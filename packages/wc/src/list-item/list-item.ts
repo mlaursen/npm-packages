@@ -9,7 +9,7 @@ import { InternalsMixin } from "../internals-mixin/internals-mixin.js";
 import { PASS_THROUGH_LINK_PROPS } from "../link/constants.js";
 import { isSlotted } from "../utils/slots.js";
 import styles from "./list-item-styles.js";
-import type { ListItemProperties } from "./types.js";
+import type { ListItemProperties, ListItemShape } from "./types.js";
 
 const BaseListItem = InteractionMixin(InternalsMixin(LitElement), true);
 
@@ -26,6 +26,9 @@ export class ListItem extends BaseListItem implements ListItemProperties {
   static readonly elementName: string = "mwc-list-item";
 
   override interaction: InteractionDirection = "inward";
+
+  @property({ reflect: true })
+  shape: ListItemShape = "round";
 
   @property({ type: Boolean })
   selected = false;
@@ -63,7 +66,7 @@ export class ListItem extends BaseListItem implements ListItemProperties {
   @state()
   _hasStartImage = false;
 
-  @state()
+  @property({ attribute: "has-start-video", reflect: true, type: Boolean })
   _hasStartVideo = false;
 
   @state()
@@ -93,63 +96,62 @@ export class ListItem extends BaseListItem implements ListItemProperties {
   }
 
   #renderSlots(): TemplateResult {
-    const startHidden =
-      !this._hasStartIcon &&
-      !this._hasStartAvatar &&
-      !this._hasStartImage &&
-      !this._hasStartVideo;
-    const endHidden =
-      !this._hasEndIcon &&
-      !this._hasEndAvatar &&
-      !this._hasEndImage &&
-      !this._hasEndVideo;
     return html`
-      <slot name="start" class="start" ?hidden=${startHidden}>
+      ${this.#renderAdornmentSlot("start")}
+      <div part="content" class="content">
+        <mwc-typography variant="label" size="small" color="on-surface-variant"
+          ><slot name="overline"></slot
+        ></mwc-typography>
+        <slot></slot>
+        <mwc-typography variant="body" size="medium" color="on-surface-variant"
+          ><slot name="supporting-text"></slot
+        ></mwc-typography>
+      </div>
+      ${this.#renderAdornmentSlot("end")}
+    `;
+  }
+
+  #renderAdornmentSlot(placement: "start" | "end"): TemplateResult {
+    let hasIcon: boolean;
+    let hasAvatar: boolean;
+    let hasImage: boolean;
+    let hasVideo: boolean;
+    if (placement === "start") {
+      hasIcon = this._hasStartIcon;
+      hasAvatar = this._hasStartAvatar;
+      hasImage = this._hasStartImage;
+      hasVideo = this._hasStartVideo;
+    } else {
+      hasIcon = this._hasEndIcon;
+      hasAvatar = this._hasEndAvatar;
+      hasImage = this._hasEndImage;
+      hasVideo = this._hasEndVideo;
+    }
+
+    const hidden = !hasIcon && !hasAvatar && !hasImage && !hasVideo;
+
+    return html`
+      <slot name="${placement}" class="${placement}" ?hidden=${hidden}>
         <slot
-          name="start-icon"
+          name="${placement}-icon"
+          ?hidden=${!hasIcon}
           @slotchange=${this.#handleSlotChange}
-          ?hidden=${!this._hasStartIcon}
         ></slot>
         <slot
-          name="start-avatar"
+          name="${placement}-avatar"
+          ?hidden=${!hasAvatar}
           @slotchange=${this.#handleSlotChange}
-          ?hidden=${!this._hasStartAvatar}
         ></slot>
         <slot
+          name="${placement}-image"
           class="image"
-          name="start-image"
-          ?hidden=${!this._hasStartImage}
+          ?hidden=${!hasImage}
           @slotchange=${this.#handleSlotChange}
         ></slot>
         <slot
+          name="${placement}-video"
           class="video"
-          name="start-video"
-          ?hidden=${!this._hasStartVideo}
-          @slotchange=${this.#handleSlotChange}
-        ></slot>
-      </slot>
-      <div class="main"><slot></slot></div>
-      <slot name="end" class="end" ?hidden=${endHidden}>
-        <slot
-          name="end-icon"
-          @slotchange=${this.#handleSlotChange}
-          ?hidden=${!this._hasEndIcon}
-        ></slot>
-        <slot
-          name="end-avatar"
-          @slotchange=${this.#handleSlotChange}
-          ?hidden=${!this._hasEndAvatar}
-        ></slot>
-        <slot
-          class="image"
-          name="end-image"
-          ?hidden=${!this._hasEndImage}
-          @slotchange=${this.#handleSlotChange}
-        ></slot>
-        <slot
-          class="video"
-          name="end-video"
-          ?hidden=${!this._hasEndVideo}
+          ?hidden=${!hasVideo}
           @slotchange=${this.#handleSlotChange}
         ></slot>
       </slot>
@@ -205,7 +207,7 @@ export class ListItem extends BaseListItem implements ListItemProperties {
   }
 
   protected handleButtonClick(event: MouseEvent): void {
-    if (this.disabled) {
+    if (this.isDisabled()) {
       event.preventDefault();
     }
   }

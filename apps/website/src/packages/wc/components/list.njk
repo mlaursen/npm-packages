@@ -23,6 +23,30 @@ adornments:
              align="stretch"
              style="max-height: 40vh;
                     overflow: auto">
+      <mwc-typography id="shape-title"
+                      variant="title"
+                      margin="top"
+                      text-transform="capitalize">
+        <h4>Shape</h4>
+      </mwc-typography>
+      <mwc-radio-group aria-labelledby="shape-title">
+        <mwc-box grid padding="none">
+          {% for value in listItem.shapes %}
+            <mwc-typography>
+              <label>
+                <mwc-box padding="none" inline>
+                  <mwc-radio name="shape"
+                             value="{{ value }}"
+                             required
+                             {{ "checked" if value == "round" }}>
+                  </mwc-radio>
+                  {{ value }}
+                </mwc-box>
+              </label>
+            </mwc-typography>
+          {% endfor %}
+        </mwc-box>
+      </mwc-radio-group>
       <mwc-typography id="adornments-title"
                       variant="title"
                       margin="top"
@@ -61,18 +85,24 @@ adornments:
   <mwc-material-symbol id="start-icon">
     play_circle
   </mwc-material-symbol>
-  <span id="start-avatar"
-        style="border-radius: var(--mwc-corner-full);
-               display: inline-flex;
-               place-items: center;
-               place-content: center">A</span>
+  <mwc-avatar id="start-avatar" size="small">
+    A
+  </mwc-avatar>
   <mwc-object-fit id="start-image">
     {% unsplash "coffeeCup", { width: 200, height: 300 } %}
   </mwc-object-fit>
-  <video id="start-video">
-  </video>
+  <mwc-box id="start-video"
+           class="fake-video"
+           padding="none"
+           background="surface-container-high"
+           color="on-surface-variant"
+           justify="center">
+    <mwc-material-symbol>
+      interests
+    </mwc-material-symbol>
+  </div>
 </div>
-<mwc-divider style="margin-block: var(--mwc-spacing-large)">
+<mwc-divider class="divider">
 </mwc-divider>
 <mwc-list>
   {% for i in range(0, 3) %}
@@ -113,7 +143,17 @@ adornments:
     </mwc-material-symbol>
     Item 3
   </mwc-list-item>
-</mwc-list>
-{% js "defer" %}
-{% include "scripts/wc/list.js" %}
-{% endjs %}
+  <mwc-list-item>
+    <mwc-material-symbol slot="start-icon">
+      favorite
+    </mwc-material-symbol>
+    Label test
+    <div slot=""
+    </mwc-list-item>
+  </mwc-list>
+  {% js "defer" %}
+  {% include "scripts/wc/list.js" %}
+  {% endjs %}
+  {% css "local" %}
+  {% include "css/wc/list.css" %}
+  {% endcss %}

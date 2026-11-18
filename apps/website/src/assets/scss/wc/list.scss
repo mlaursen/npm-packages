@@ -1,0 +1,16 @@
+@use "@mlaursen/wc" as *;
+@use "configure-website";
+
+$styles: (
+  ".divider": (
+    margin-block: "spacing.large",
+  ),
+  ".fake-video": (
+    // background: "palette.surface-container-high",
+    // color: "palette.on-surface-variant",
+    height: 3.5rem,
+    width: 6.25rem,
+  ),
+);
+
+@include map-to-styles($styles);

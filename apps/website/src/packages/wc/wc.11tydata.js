@@ -191,6 +191,11 @@ export const icon = {
   sizes: defaultSizes,
 };
 
+export const listItem = {
+  /** @type {(import("@mlaursen/wc").ListItemShape)[]} **/
+  shapes: defaultShapes,
+};
+
 export const checkbox = {
   /** @type {(import("@mlaursen/wc").CheckboxSize)[]} **/
   sizes: defaultSizes,

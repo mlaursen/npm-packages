@@ -1,15 +1,11 @@
 import { kebabCase } from "@mlaursen/utils";
-import {
-  isCustomElement,
-  Radio,
-  type Box,
-  type MaterialSymbol,
-} from "@mlaursen/wc";
+import type { Avatar, Box, MaterialSymbol } from "@mlaursen/wc";
+import { isCustomElement, Radio } from "@mlaursen/wc";
 
 const form = document.querySelector("form");
 const playgroundTarget = document.querySelector<Box>("#playground-target");
 const startIcon = document.querySelector<MaterialSymbol>("#start-icon");
-const startAvatar = document.querySelector<HTMLSpanElement>("#start-avatar");
+const startAvatar = document.querySelector<Avatar>("#start-avatar");
 const startImage = document.querySelector<HTMLSpanElement>("#start-image");
 const startVideo = document.querySelector<HTMLSpanElement>("#start-video");
 const items = [...(playgroundTarget?.querySelectorAll("mwc-list-item") ?? [])];
@@ -52,16 +48,16 @@ const updateAdornments = (value: string): void => {
 };
 
 form.addEventListener("change", (event) => {
-  if (!(event.target instanceof Element)) {
-    return;
-  }
-
   if (isCustomElement(event.target, Radio)) {
     const { value } = event.target;
     const name = kebabCase(event.target.name);
 
     if (name === "adornments") {
       updateAdornments(value);
+    } else if (name === "shape" && (value === "square" || value === "round")) {
+      for (const item of items) {
+        item.shape = value;
+      }
     }
   }
 });

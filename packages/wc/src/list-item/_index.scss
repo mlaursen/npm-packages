@@ -6,7 +6,9 @@
 $-tokens-registered: false;
 $-tokens: (
   shape: (
-    all: "shape.corner.large",
+    all: "list-item.shape.round",
+    square: "shape.corner.none",
+    round: "shape.corner.large",
 
     start-start: "list-item.shape.all",
     start-end: "list-item.shape.all",
@@ -15,71 +17,81 @@ $-tokens: (
   ),
   background: "palette.surface",
   color: "palette.on-surface",
-  supporting-text: (
-    color: "palette.on-surface-variant",
-  ),
   gap: "spacing.medium",
-  padding-block: "spacing(0.625)",
-  padding-inline: "spacing.large",
+  padding: (
+    block-start: "spacing(0.625)",
+    block-end: "spacing(0.625)",
+    inline-start: "spacing.large",
+    inline-end: "spacing.large",
+  ),
 
   disabled: (
     shape: "shape.corner.extra-small",
   ),
   hovered: (
-    shape: "shape.corner.medium",
-  ),
-
-  adornment: (
-    icon: (
-      size: "icon.small.size",
-    ),
-    avatar: (
-      // probably avatar.small.size once implemented
-      size: 2.5rem,
-    ),
-    image: (
-      size: 3.5rem,
-    ),
-    video: (
-      size: 6.25rem,
+    shape: (
+      round: "shape.corner.medium",
+      square: "shape.corner.none",
     ),
   ),
 
+  icon: (
+    size: "icon.small.size",
+  ),
+  avatar: (
+    // probably avatar.small.size once implemented
+    size: 2.5rem,
+  ),
   image: (
-    size: null,
+    height: 3.5rem,
+    width: 3.5rem,
   ),
   video: (
-    size: null,
+    height: "list-item.video.small.height",
+    width: "list-item.video.small.width",
+
+    small: (
+      height: 3.5rem,
+      width: 6.25rem,
+    ),
+    large: (
+      height: 4rem,
+      width: 7.125rem,
+    ),
   ),
 
   start: (
     size: auto,
     icon: (
-      size: "list-item.adornment.icon.size",
+      size: "list-item.icon.size",
     ),
     avatar: (
-      size: "list-item.adornment.avatar.size",
+      size: "list-item.avatar.size",
     ),
     image: (
-      size: "list-item.adornment.image.size",
+      height: "list-item.image.height",
+      width: "list-item.image.width",
     ),
     video: (
-      size: "list-item.adornment.video.size",
+      height: "list-item.video.height",
+      width: "list-item.video.width",
     ),
   ),
   end: (
     size: auto,
     icon: (
-      size: "list-item.adornment.icon.size",
+      size: "list-item.icon.size",
     ),
     avatar: (
-      size: "list-item.adornment.avatar.size",
+      size: "list-item.avatar.size",
     ),
     image: (
-      size: "list-item.adornment.image.size",
+      height: "list-item.image.height",
+      width: "list-item.image.width",
     ),
     video: (
-      size: "list-item.adornment.video.size",
+      height: "list-item.video.height",
+      width: "list-item.video.width",
     ),
   ),
 );
@@ -92,6 +104,18 @@ $-base-styles: (
   display: flex,
   font: typography.typescale(body-large),
 );
+$-round-styles: (
+  "list-item.shape.all": "list-item.shape.round",
+);
+$-round-hovered-styles: (
+  "list-item.shape.all": "list-item.hovered.shape.round",
+);
+$-square-styles: (
+  "list-item.shape.all": "list-item.shape.square",
+);
+$-square-hovered-styles: (
+  "list-item.shape.all": "list-item.hovered.shape.square",
+);
 
 $-base-content-styles: (
   align-items: center,
@@ -101,35 +125,41 @@ $-base-content-styles: (
   border-start-start-radius: "list-item.shape.start-start",
   box-sizing: border-box,
   display: grid,
-  grid-template-areas: '"start main end"',
+  grid-template-areas: '"start content end"',
   grid-template-columns: '"list-item.start.size" 1fr "list-item.end.size"',
-  padding-block: "list-item.padding-block",
-  padding-inline: "list-item.padding-inline",
+  padding-block-end: "list-item.padding.block-end",
+  padding-block-start: "list-item.padding.block-start",
+  padding-inline-end: "list-item.padding.inline-end",
+  padding-inline-start: "list-item.padding.inline-start",
   user-select: none,
   width: 100%,
 );
 
-$-base-main-styles: (
-  grid-area: main,
+$-content-styles: (
+  grid-area: content,
 );
 
-$-base-adornment-styles: (
+$-adornment-styles: (
   align-items: center,
   display: flex,
 );
-$-base-start-styles: (
+$-start-styles: (
   "icon.size": "list-item.start.icon.size",
   "avatar.size": "list-item.start.avatar.size",
-  "list-item.image.size": "list-item.start.image.size",
-  "list-item.video.size": "list-item.start.video.size",
+  "list-item.image.height": "list-item.start.image.height",
+  "list-item.image.width": "list-item.start.image.width",
+  "list-item.video.height": "list-item.start.video.height",
+  "list-item.video.width": "list-item.start.video.width",
   grid-area: start,
   margin-inline-end: "list-item.gap",
 );
-$-base-end-styles: (
+$-end-styles: (
   "icon.size": "list-item.end.icon.size",
   "avatar.size": "list-item.end.avatar.size",
-  "list-item.image.size": "list-item.end.image.size",
-  "list-item.video.size": "list-item.end.video.size",
+  "list-item.image.height": "list-item.end.image.height",
+  "list-item.image.width": "list-item.end.image.width",
+  "list-item.video.height": "list-item.end.video.height",
+  "list-item.video.width": "list-item.end.video.width",
   grid-area: end,
   margin-inline-start: "list-item.gap",
 );
@@ -144,16 +174,16 @@ $-overline-text-styles: (
   font: typography.typescale(label-small),
 );
 
-// $-base-avatar-styles: (
+// $-avatar-styles: (
 //   font: typography.typescale(title-medium),
 // );
-// $-base-icon-styles: ();
-// $-leading-avatar-styles: $-base-avatar-styles;
-// $-trailing-avatar-styles: $-base-avatar-styles;
+// $-icon-styles: ();
+// $-leading-avatar-styles: $-avatar-styles;
+// $-trailing-avatar-styles: $-avatar-styles;
 
-$-base-focused-styles: ();
-$-base-hovered-styles: (
-  "list-item.shape.all": "list-item.hovered.shape",
+$-focused-styles: ();
+$-disable-padding-inline-start: (
+  "list-item.padding.inline-start": 0,
 );
 
 @mixin configure() {
@@ -176,25 +206,29 @@ $-base-hovered-styles: (
 @mixin host-styles {
   $styles: (
     ":host": $-base-styles,
-    "host-hover": $-base-hovered-styles,
+    ":host([shape=round])": $-round-styles,
+    ":host([shape=square])": $-square-styles,
+    "@media (hover: hover) and (pointer: fine)": (
+      ":host([shape=round]:hover)": $-round-hovered-styles,
+      ":host([shape=square]:hover)": $-square-hovered-styles,
+    ),
     ".state-layer-target": $-base-content-styles,
-    ".state-layer-target:focus-visible": $-base-focused-styles,
+    ".state-layer-target:focus-visible": $-focused-styles,
 
-    ".start, .end, .image, .video": $-base-adornment-styles,
-    ".start": $-base-start-styles,
-    ".main": $-base-main-styles,
-    ".end": $-base-end-styles,
+    ".start, .end, .image, .video": $-adornment-styles,
+    ".start": $-start-styles,
+    ".content": $-content-styles,
+    ".end": $-end-styles,
+    ".image": (
+      height: "list-item.image.height",
+      width: "list-item.image.width",
+    ),
+    ".video": (
+      height: "list-item.video.height",
+      width: "list-item.video.width",
+    ),
 
-    // NOTE: Left off thinking I probably just want to build the mwc-object-fit
-    // into this instead. can set the object-fit size vars
-    ".start .image": (
-      height: "list-item.start.image.size",
-      width: "list-item.start.image.size",
-    ),
-    ".start .video": (
-      height: "list-item.start.video.size",
-      width: "list-item.start.video.size",
-    ),
+    ":host([has-start-video])": $-disable-padding-inline-start,
   );
   @include utils.host-styles($styles);
 }
