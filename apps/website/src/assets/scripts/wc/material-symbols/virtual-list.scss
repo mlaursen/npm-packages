@@ -20,9 +20,10 @@ $-styles: (
   ".symbol": (
     "icon.size": 2rem,
 
-    gap: "spacing.large",
     flex-direction: column,
+    gap: "spacing.large",
     height: 100%,
+    text-align: center,
     width: 100%,
   ),
 );
