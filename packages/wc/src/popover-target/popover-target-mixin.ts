@@ -168,26 +168,6 @@ export function PopoverTargetMixin<T extends StylableLitElement>(
       ];
     }
 
-    override _showElement(): void {
-      this._popover?.showPopover();
-
-      super._showElement();
-    }
-
-    override _closeElement(): void {
-      this._popover?.hidePopover();
-
-      super._closeElement();
-    }
-
-    override showPopover(): void {
-      this.show();
-    }
-
-    override hidePopover(): void {
-      this.close();
-    }
-
     override _onBeforeClose(options: BaseAnimationOptions): void {
       super._onBeforeClose(options);
 
