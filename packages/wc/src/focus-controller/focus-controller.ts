@@ -1,6 +1,10 @@
+import { traverse } from "../utils/traverse.js";
 import { FocusKey } from "./constants.js";
 import { LinkedElement } from "./linked-element.js";
 import type { FocusControllerOptions, TabIndexBehavior } from "./types.js";
+
+const IGNORED_SELECTOR =
+  "mwc-material-symbol,mwc-svg-icon,[aria-hidden=true],[hidden],[role=presentation]";
 
 /**
  * This is used to handle focus behavior in complex widgets. This is only
@@ -90,21 +94,28 @@ export class FocusController {
     );
   };
 
-  #getSearchText = (element: HTMLElement): string => {
-    const cloned = element.cloneNode(true) as HTMLElement;
-
-    const invisibleElements = cloned.querySelectorAll(
-      "mwc-material-symbol,mwc-svg-icon,[aria-hidden=true],[hidden],[role=presentation]",
-    );
-    for (const element of invisibleElements) {
-      element.remove();
+  #skipHiddenOrIgnored(node: Node): number {
+    if (
+      node instanceof Element &&
+      (node.matches(IGNORED_SELECTOR) || !node.checkVisibility())
+    ) {
+      return NodeFilter.FILTER_REJECT;
     }
 
-    // Note: It would be good to use `cloned.innerText` (maybe?) at some point,
-    // but it returns `undefined` in jsdom. It also does cause a reflow, so maybe
-    // this is fine?
-    // https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent#differences_from_innertext
-    return (cloned.textContent || "").trim().slice(0, 1).toUpperCase();
+    return NodeFilter.FILTER_ACCEPT;
+  }
+
+  #getSearchText = (element: HTMLElement): string => {
+    const node = traverse({
+      root: element,
+      first: true,
+      whatToShow: NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
+      check: (node): node is Text =>
+        node.nodeType === Node.TEXT_NODE && !!node.textContent?.trim(),
+      filter: this.#skipHiddenOrIgnored,
+    });
+
+    return node?.textContent?.trim()[0]?.toUpperCase() ?? "";
   };
 
   capturePreviousFocus = (): void => {
