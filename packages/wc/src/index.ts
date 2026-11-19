@@ -88,8 +88,6 @@ export * from "./palette/schemas.js";
 export * from "./palette/types.js";
 export * from "./palette/update-palette.js";
 export * from "./palette/utils.js";
-export * from "./popover-target/popover-target-mixin.js";
-export * from "./popover-target/types.js";
 export * from "./popover/constants.js";
 export * from "./popover/popover-mixin.js";
 export * from "./popover/types.js";

@@ -45,15 +45,122 @@ export type PopoverPlacement = OverridableStringUnion<
   PopoverPlacementOverrides
 >;
 
+export type PopoverType = "auto" | "hint" | "manual" | (string & {});
+export type PopoverInitiator =
+  | "all"
+  | "focus"
+  | "hover"
+  | "click"
+  | "no-click"
+  | "no-focus"
+  | "no-hover";
+export type PopoverInitiatorAction = "focus" | "hover" | "click" | "force";
+
 export type AnimatePopoverElementMap = AnimateElementMap<"popover" | "content">;
 
-export interface PopoverPlacementProperties
+export interface PopoverStateProperties {
+  /**
+   * This will be `true` when the `<slot name="popover-arrow">` has at least
+   * one element.
+   *
+   * @readonly
+   */
+  _hasPopoverArrow: boolean;
+
+  /**
+   * This will be `true` when the `<slot name="popover-target">` has at least
+   * one element.
+   *
+   * @readonly
+   */
+  _hasPopoverTarget: boolean;
+}
+
+export interface PopoverQueriedElements {
+  /**
+   * Convenience query element for the popover itself. Used for the
+   * {@link showPopover} and {@link hidePopover}.
+   *
+   * @sealed
+   */
+  _popover?: HTMLSpanElement;
+
+  /**
+   * Convenience query for the `<div id="popover-content">`. Used for
+   * animations.
+   *
+   * @sealed
+   */
+  _popoverContent?: HTMLDivElement;
+
+  /**
+   * This is mostly used internally to handle click events on the popover
+   * target.
+   *
+   * @sealed
+   */
+  _popoverTarget?: HTMLSlotElement;
+}
+
+export interface PopoverOverridableMethods {
+  /**
+   * This can be used to override how the popover arrow element is rendered.
+   *
+   * @sealed
+   */
+  renderPopoverArrow(content?: TemplateResult): TemplateResult;
+
+  /**
+   * This can be used to override how the popover arrow element is rendered.
+   *
+   * @sealed
+   */
+  renderPopoverTarget(content?: TemplateResult): TemplateResult;
+
+  /**
+   * This can be used to disable the popover event listeners if needed. The
+   * default behavior is just `this._hasPopoverTarget` but might be useful
+   * to check if content exists as well.
+   *
+   * @sealed
+   */
+  isPopoverTargetEnabled(): boolean;
+
+  /**
+   * This can be used to add additional checks to see if the popover can be
+   * opened like checking if the popover target is overflow. The default
+   * implementation is:
+   * `!!this.popoverType && !!this._popoverTarget && !this.open`
+   *
+   * @sealed
+   */
+  isPopoverTargetOpenable(): boolean;
+
+  /**
+   * This can be used to add additional checks to see if the popover can be
+   * closed. The default implementation is:
+   * `!!this.popoverType && !!this._popoverTarget && this.open`
+   *
+   * @sealed
+   */
+  isPopoverTargetClosable(): boolean;
+}
+
+export interface PopoverProperties
   extends OpenCloseAnimatedElementProperties, ElevationProperties {
   /**
    * @see PopoverPlacement
    * @defaultValue `"end-center"`
    */
   placement: PopoverPlacement;
+
+  /**
+   * Set this to `true` if the popover should also set the popover area styles
+   * which is useful when there is a popover target.
+   *
+   * @defaultValue `false`
+   */
+  popoverArea: boolean;
 
   /**
    * Set to true to render an arrow from the popover to the target element.
@@ -64,12 +171,48 @@ export interface PopoverPlacementProperties
   popoverArrow: boolean;
 
   /**
-   * Set this to `true` if the popover should also set the popover area styles
-   * which is useful when there is a popover target.
+   * The popover will only be enabled if this property is defined.
    *
-   * @defaultValue `false`
+   * @see {@link HTMLElement.popover}
+   * @defaultValue `null`
    */
-  popoverArea: boolean;
+  popoverType: PopoverType | null;
+
+  /**
+   * @defaultValue `"all"`
+   */
+  popoverTargetInitiator: PopoverInitiator;
+
+  /**
+   * An optional override for how long (in ms) to focus or hover the popover
+   * target before showing the popover.
+   *
+   * @see {@link hoverDelay} for hover only override
+   * @see {@link focusDelay} for focus only override
+   *
+   * @defaultValue `0`
+   */
+  showDelay?: number;
+
+  /**
+   * An optional override for how long (in ms) the popover target must not
+   * have focus or hover before hiding the popover.
+   *
+   * @defaultValue `0`
+   */
+  hideDelay?: number;
+
+  /**
+   * An optional override for how long (in ms) to hover the popover target
+   * before showing the popover.
+   */
+  hoverDelay?: number;
+
+  /**
+   * An optional override for how long (in ms) to focus the popover target
+   * before showing the popover.
+   */
+  focusDelay?: number;
 
   /**
    * This can be used to override the animation used when showing the popover.
@@ -96,35 +239,11 @@ export interface PopoverPlacementProperties
    * @virtual
    */
   getHidePopoverAnimation: GetAnimationMap<AnimatePopoverElementMap>;
-
-  /**
-   * This can be used to override how the popover arrow element is rendered.
-   *
-   * @sealed
-   */
-  renderPopoverArrow(arrow?: TemplateResult): TemplateResult;
-
-  /**
-   * Convenience query element for the popover itself. Used for the
-   * {@link showPopover} and {@link hidePopover}.
-   *
-   * @sealed
-   */
-  _popover?: HTMLSpanElement;
-
-  /**
-   * Convenience query for the `<div id="popover-content">`. Used for
-   * animations.
-   *
-   * @sealed
-   */
-  _popoverContent?: HTMLDivElement;
-
-  /**
-   * This will be `true` when the `<slot name="popover-arrow">` has at least
-   * one element.
-   *
-   * @readonly
-   */
-  _hasPopoverArrow: boolean;
 }
+
+export interface PopoverElementProperties
+  extends
+    PopoverProperties,
+    PopoverQueriedElements,
+    PopoverStateProperties,
+    PopoverOverridableMethods {}

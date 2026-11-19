@@ -2,8 +2,8 @@ import type { TemplateResult } from "lit";
 import { LitElement, html } from "lit";
 import { property, state } from "lit/decorators.js";
 
-import { PopoverTargetMixin } from "../popover-target/popover-target-mixin.js";
-import type { PopoverInitiator, PopoverType } from "../popover-target/types.js";
+import { PopoverMixin } from "../popover/popover-mixin.js";
+import type { PopoverInitiator, PopoverType } from "../popover/types.js";
 import { isElementClipped } from "../utils/isElementClipped.js";
 import { mergeStyles } from "../utils/mergeStyles.js";
 import { isSlotted } from "../utils/slots.js";
@@ -11,7 +11,7 @@ import { traverse } from "../utils/traverse.js";
 import styles from "./tooltip-styles.js";
 import type { TooltipProperties } from "./types.js";
 
-const BaseTooltip = PopoverTargetMixin(LitElement);
+const BaseTooltip = PopoverMixin(LitElement);
 
 /**
  * @example Simple Example
@@ -44,7 +44,7 @@ export class Tooltip extends BaseTooltip implements TooltipProperties {
   static readonly elementName: string = "mwc-tooltip";
 
   override popoverType: PopoverType = "hint";
-  override popoverInitiator: PopoverInitiator = "no-click";
+  override popoverTargetInitiator: PopoverInitiator = "no-click";
 
   @property({ attribute: "overflow-only", type: Boolean })
   overflowOnly = false;
@@ -53,18 +53,29 @@ export class Tooltip extends BaseTooltip implements TooltipProperties {
   _hasContent = false;
 
   protected override render(): TemplateResult {
-    return this.renderPopover({
-      content: html`<slot
-        name="tooltip"
-        @slotchange=${this.#handleContentSlotChange}
-      ></slot>`,
-    });
+    return html`
+      ${this.renderPopoverTarget()}
+      <div class="popover" popover=${this.popoverType}>
+        <div class="popover-content elevation">
+          <slot
+            name="tooltip"
+            @slotchange=${this.#handleContentSlotChange}
+          ></slot>
+        </div>
+        ${this.renderPopoverArrow()}
+      </div>
+    `;
   }
 
-  override isPopoverOpenable(): boolean {
+  override isPopoverTargetOpenable(): boolean {
     return (
-      super.isPopoverOpenable() && (!this.overflowOnly || this.#isOverflown())
+      super.isPopoverTargetOpenable() &&
+      (!this.overflowOnly || this.#isOverflown())
     );
+  }
+
+  override isPopoverTargetEnabled(): boolean {
+    return super.isPopoverTargetEnabled() && this._hasContent;
   }
 
   #isOverflown(): boolean {
@@ -85,9 +96,5 @@ export class Tooltip extends BaseTooltip implements TooltipProperties {
   #handleContentSlotChange(event: Event): void {
     this._hasContent = isSlotted(event);
     this.requestUpdate("_hasPopoverTarget");
-  }
-
-  override isPopoverEnabled(): boolean {
-    return super.isPopoverEnabled() && this._hasContent;
   }
 }

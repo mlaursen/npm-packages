@@ -1,7 +1,7 @@
 import type { OverridableStringUnion } from "@mlaursen/utils";
 
 import type { AnimateElementMap } from "../animations/types.js";
-import type { PopoverPlacementProperties } from "../popover/types.js";
+import type { PopoverProperties } from "../popover/types.js";
 import type { DefaultComponentShape } from "../types.js";
 
 export interface ToastShapeOverrides {}
@@ -15,7 +15,7 @@ export type AnimateToastElementMap = AnimateElementMap<
   "toast" | "content" | "action" | "closeButton"
 >;
 
-export interface ToastProperties extends PopoverPlacementProperties {
+export interface ToastProperties extends PopoverProperties {
   /**
    * @defaultValue `"square"`
    */

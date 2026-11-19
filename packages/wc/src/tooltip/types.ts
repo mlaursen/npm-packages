@@ -1,10 +1,10 @@
 import type {
   PopoverInitiator,
-  PopoverTargetProperties,
+  PopoverProperties,
   PopoverType,
-} from "../popover-target/types.js";
+} from "../popover/types.js";
 
-export interface TooltipProperties extends PopoverTargetProperties {
+export interface TooltipProperties extends PopoverProperties {
   /**
    * @defaultValue `"hint"`
    * @see {@link PopoverTargetProperties.popoverType}
@@ -13,9 +13,9 @@ export interface TooltipProperties extends PopoverTargetProperties {
 
   /**
    * @defaultValue `"no-click"`
-   * @see {@link PopoverTargetProperties.popoverInitiator}
+   * @see {@link PopoverTargetProperties.popoverTargetInitiator}
    */
-  popoverInitiator: PopoverInitiator;
+  popoverTargetInitiator: PopoverInitiator;
 
   /**
    * Set this to `true` to only show the tooltip when the content is overflown.
