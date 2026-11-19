@@ -33,15 +33,15 @@ import type {
 /**
  * This mixin can be used to position an element using the popover placement
  * API. This requires an element with
- * `popover="${this.popoverType}" class="popover"` to work.
+ * `part="popover" popover="${this.popoverType}" class="popover"` to work.
  *
  * @example Main Example
 ```html
   protected override render(): TemplateResult {
     return html`
       ${this.renderPopoverTarget()}
-      <div class="popover" popover=${this.popoverType}>
-        <div class="popover-content elevation">
+      <div part="popover" class="popover" popover=${this.popoverType}>
+        <div part="popover-content" class="popover-content elevation">
           <slot></slot>
         </div>
         ${this.renderPopoverArrow()}
@@ -50,6 +50,9 @@ import type {
   }
 ```
  *
+ * @csspart popover - This part can be used for customizing the popover when
+ * available. This is the element that is positioned within the viewport or
+ * related to a `popover-target`.
  * @csspart popover-arrow - This part can be used for customizing the popover
  * arrow when available.
  */

@@ -28,7 +28,11 @@ const BaseTooltip = PopoverMixin(LitElement);
  * @slot popover-target - Required slot that is used to be the anchor element
  * and used to show/hide the tooltip.
  *
- * @see PopoverTargetMixin for additional configuration options
+ * @see PopoverMixin for additional configuration options
+ *
+ * @csspart tooltip - This part can be used for customizing the styles for the
+ * portion of the tooltip that has the background, color, border-radius, etc
+ * applied.
  *
  * @fires {Event} open - Fired before the show animation occurs and can be used
  * to cancel opening the element by calling `event.preventDefault()`.
@@ -55,8 +59,8 @@ export class Tooltip extends BaseTooltip implements TooltipProperties {
   protected override render(): TemplateResult {
     return html`
       ${this.renderPopoverTarget()}
-      <div class="popover" popover=${this.popoverType}>
-        <div class="popover-content elevation">
+      <div part="popover" class="popover" popover=${this.popoverType}>
+        <div part="tooltip" class="popover-content elevation">
           <slot
             name="tooltip"
             @slotchange=${this.#handleContentSlotChange}

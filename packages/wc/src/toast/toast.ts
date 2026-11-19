@@ -184,7 +184,7 @@ export class Toast extends BaseStyledToast implements ToastProperties {
 
   override render(): TemplateResult {
     return html`
-      <div popover="manual" class="popover">
+      <div part="popover" popover="manual" class="popover">
         <div
           @mouseenter=${this.#handleMouseEnter}
           @mouseleave=${this.#handleMouseLeave}
