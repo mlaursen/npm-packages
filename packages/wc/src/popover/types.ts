@@ -28,14 +28,57 @@ export interface PopoverPlacementOverrides {}
  *             │                  │                  │                  │
  *             └──────────────────┴──────────────────┴──────────────────┘
  * ```
+ *
+ * Span placements sit beside the anchor and cover its row plus one adjacent
+ * row, so the popover's edge lines up with the anchor's edge.
+ *
+ * `span-bottom-*`: aligned with the anchor's top, grows downward.
+ * ```
+ *              inline-start       inline-center      inline-end
+ *             ┌──────────────────┬──────────────────┬──────────────────┐
+ *             │                  │                  │                  │
+ * block-start │                  │                  │                  │
+ *             │                  │                  │                  │
+ *             ├──────────────────┼──────────────────┼──────────────────┤
+ *             │ span-bottom-left │ ┌──────────────┐ │ span-bottom-right│
+ *             │                  │ │    anchor    │ │                  │
+ *             │                  │ └──────────────┘ │                  │
+ *             │                  ├──────────────────┤                  │
+ *             │                  │                  │                  │
+ * block-end   │                  │                  │                  │
+ *             │                  │                  │                  │
+ *             └──────────────────┴──────────────────┴──────────────────┘
+ * ```
+ *
+ * `span-top-*`: aligned with the anchor's bottom, grows upward.
+ * ```
+ *              inline-start       inline-center      inline-end
+ *             ┌──────────────────┬──────────────────┬──────────────────┐
+ *             │ span-top-left    │                  │ span-top-right   │
+ * block-start │                  │                  │                  │
+ *             │                  │                  │                  │
+ *             │                  ├──────────────────┤                  │
+ *             │                  │ ┌──────────────┐ │                  │
+ *             │                  │ │    anchor    │ │                  │
+ *             │                  │ └──────────────┘ │                  │
+ *             ├──────────────────┼──────────────────┼──────────────────┤
+ *             │                  │                  │                  │
+ * block-end   │                  │                  │                  │
+ *             │                  │                  │                  │
+ *             └──────────────────┴──────────────────┴──────────────────┘
+ * ```
  */
 export type DefaultPopoverPlacement =
   | "start"
   | "start-center"
   | "start-end"
+  | "span-bottom-left"
+  | "span-top-left"
   | "center-start"
   | "center"
   | "center-end"
+  | "span-bottom-right"
+  | "span-top-right"
   | "end-start"
   | "end-center"
   | "end";

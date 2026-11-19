@@ -53,6 +53,30 @@ $-popover-placement-styles: (
       "popover.margin.inline-end": "popover.spacing.inline",
     ),
   ),
+  span-bottom-left: (
+    viewport: (
+      "popover.margin.block-end": "popover.spacing.block",
+      "popover.margin.inline-start": "popover.spacing.inline",
+    ),
+    area: (
+      "popover.area-block": span-end,
+      "popover.area-inline": start,
+      "popover.fallbacks": "flip-inline",
+      "popover.margin.inline-end": "popover.spacing.inline",
+    ),
+  ),
+  span-top-left: (
+    viewport: (
+      "popover.margin.block-start": "popover.spacing.block",
+      "popover.margin.inline-start": "popover.spacing.inline",
+    ),
+    area: (
+      "popover.area-block": span-start,
+      "popover.area-inline": start,
+      "popover.fallbacks": "flip-inline",
+      "popover.margin.inline-end": "popover.spacing.inline",
+    ),
+  ),
   center: (
     // no viewport styles required
     // viewport: (),
@@ -69,6 +93,30 @@ $-popover-placement-styles: (
     ),
     area: (
       "popover.area-block": center,
+      "popover.area-inline": end,
+      "popover.fallbacks": "flip-inline",
+      "popover.margin.inline-start": "popover.spacing.inline",
+    ),
+  ),
+  span-bottom-right: (
+    viewport: (
+      "popover.margin.block-end": "popover.spacing.block",
+      "popover.margin.inline-end": "popover.spacing.inline",
+    ),
+    area: (
+      "popover.area-block": span-end,
+      "popover.area-inline": end,
+      "popover.fallbacks": "flip-inline",
+      "popover.margin.inline-start": "popover.spacing.inline",
+    ),
+  ),
+  span-top-right: (
+    viewport: (
+      "popover.margin.block-start": "popover.spacing.block",
+      "popover.margin.inline-end": "popover.spacing.inline",
+    ),
+    area: (
+      "popover.area-block": span-start,
       "popover.area-inline": end,
       "popover.fallbacks": "flip-inline",
       "popover.margin.inline-start": "popover.spacing.inline",
@@ -235,9 +283,13 @@ $-popover-arrow-groups: (
   start: $-above-end,
   start-center: $-above-center,
   start-end: $-above-start,
+  span-bottom-left: $-left-top,
+  span-top-left: $-left-bottom,
   center-start: $-left-middle,
   center: $-above-center,
   center-end: $-right-middle,
+  span-bottom-right: $-right-top,
+  span-top-right: $-right-bottom,
   end-start: $-below-end,
   end-center: $-below-center,
   end: $-below-start,
