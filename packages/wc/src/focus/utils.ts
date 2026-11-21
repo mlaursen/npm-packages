@@ -12,7 +12,7 @@ export function isFocusable(
   element: Element | Node,
   programmatic?: boolean,
 ): element is HTMLElement {
-  if (!("matches" in element)) {
+  if (!("matches" in element) || !element.checkVisibility()) {
     return false;
   }
 

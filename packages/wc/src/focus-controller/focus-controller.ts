@@ -233,6 +233,7 @@ export class FocusController {
   handleKeyDown = (event: KeyboardEvent): void => {
     if (this.#isSearchableEvent(event)) {
       event.preventDefault();
+      event.stopPropagation();
       this.search(event.key, event.shiftKey);
       return;
     }
@@ -243,6 +244,7 @@ export class FocusController {
     }
 
     event.preventDefault();
+    event.stopPropagation();
 
     if (this.#isHorizontal()) {
       const isRTL = this.#isRTL();
