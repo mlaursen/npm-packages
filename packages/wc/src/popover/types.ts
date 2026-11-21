@@ -1,5 +1,8 @@
 import type { OverridableStringUnion } from "@mlaursen/utils";
 import type { TemplateResult } from "lit";
+import type { DirectiveResult } from "lit/async-directive.js";
+import type { ClassMapDirective } from "lit/directives/class-map.js";
+import type { StyleMapDirective } from "lit/directives/style-map.js";
 
 import type {
   AnimateElementMap,
@@ -7,6 +10,7 @@ import type {
   OpenCloseAnimatedElementProperties,
 } from "../animations/types.js";
 import type { ElevationProperties } from "../elevation/types.js";
+import type { CSSPoint } from "../types.js";
 
 export interface PopoverPlacementOverrides {}
 
@@ -117,6 +121,14 @@ export interface PopoverStateProperties {
    * @readonly
    */
   _hasPopoverTarget: boolean;
+
+  /**
+   * This will be `true` when the `<slot name="context-menu-target">` has at
+   * least one element.
+   *
+   * @readonly
+   */
+  _hasContextMenuTarget: boolean;
 }
 
 export interface PopoverQueriedElements {
@@ -161,6 +173,13 @@ export interface PopoverOverridableMethods {
   renderPopoverTarget(content?: TemplateResult): TemplateResult;
 
   /**
+   * This can be used to insert a context-menu-target slot into the element.
+   *
+   * @sealed
+   */
+  renderContextMenuTarget(): TemplateResult;
+
+  /**
    * This can be used to disable the popover event listeners if needed. The
    * default behavior is just `this._hasPopoverTarget` but might be useful
    * to check if content exists as well.
@@ -187,6 +206,18 @@ export interface PopoverOverridableMethods {
    * @sealed
    */
   isPopoverTargetClosable(): boolean;
+
+  /**
+   * This is only required if using the `context-menu-target` slot to position
+   * the popover
+   */
+  popoverStyleMap(): DirectiveResult<typeof StyleMapDirective>;
+
+  /**
+   * This is only required if using the `context-menu-target` slot to position
+   * the popover
+   */
+  popoverClassMap(): DirectiveResult<typeof ClassMapDirective>;
 }
 
 export interface PopoverProperties
@@ -282,6 +313,12 @@ export interface PopoverProperties
    * @virtual
    */
   getHidePopoverAnimation: GetAnimationMap<AnimatePopoverElementMap>;
+
+  /**
+   * This can be used to manually set the popover position. This is used
+   * internally for the context menu behavior.
+   */
+  setPopoverPosition(position: Readonly<CSSPoint> | null): void;
 }
 
 export interface PopoverElementProperties

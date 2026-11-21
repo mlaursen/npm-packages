@@ -76,3 +76,8 @@ export interface Point {
   x: number;
   y: number;
 }
+
+export interface CSSPoint {
+  x: string | number;
+  y: string | number;
+}

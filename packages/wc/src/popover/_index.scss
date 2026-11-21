@@ -14,6 +14,9 @@ $-tokens: (
   flex-direction: column,
   z-index: "z-index.popover",
 
+  x: null,
+  y: null,
+
   // the area tokens are for configuring the position
   area-inline: "center",
   area-block: "center",
@@ -115,6 +118,12 @@ $-base-styles: (
 $-open-styles: (
   display: "popover.display",
 );
+$-manual-position-styles: (
+  inset: auto,
+  left: "popover.x",
+  margin: 0,
+  top: "popover.y",
+);
 $-content-styles: (
   background: "popover.background",
   border-end-end-radius: "popover.shape.end-end",
@@ -168,6 +177,7 @@ $-arrow-enabled-styles: (
     ":host(:is([popover-arrow], :has([slot=popover-arrow])))":
       $-arrow-enabled-styles,
     ".popover": $-base-styles,
+    ".manual": $-manual-position-styles,
     ":host([closing]) .popover[popover], .popover:popover-open": $-open-styles,
     ".popover-content": $-content-styles,
     ".popover-arrow": $-arrow-styles,

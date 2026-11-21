@@ -1,6 +1,9 @@
 import type { PropertyValues, TemplateResult } from "lit";
 import { html } from "lit";
+import type { DirectiveResult } from "lit/async-directive.js";
 import { property, query, state } from "lit/decorators.js";
+import { classMap, type ClassMapDirective } from "lit/directives/class-map.js";
+import { styleMap, type StyleMapDirective } from "lit/directives/style-map.js";
 
 import { OpenCloseAnimateMixin } from "../animations/open-close-animate-mixin.js";
 import type {
@@ -11,11 +14,13 @@ import type {
 } from "../animations/types.js";
 import { ElevationMixin } from "../elevation/elevation-mixin.js";
 import type {
+  CSSPoint,
   StylableLitElement,
   StyledLitElementWithProperties,
 } from "../types.js";
 import { mergeStyles } from "../utils/mergeStyles.js";
 import { isSlotted } from "../utils/slots.js";
+import { getVarName } from "../utils/tokens.js";
 import {
   DEFAULT_HIDE_POPOVER_ANIMATION,
   DEFAULT_SHOW_POPOVER_ANIMATION,
@@ -40,7 +45,12 @@ import type {
   protected override render(): TemplateResult {
     return html`
       ${this.renderPopoverTarget()}
-      <div part="popover" class="popover" popover=${this.popoverType}>
+      <div
+        part="popover"
+        style=${this.popoverStyleMap()}
+        class=${this.popoverClassMap()}
+        popover=${this.popoverType}
+      >
         <div part="popover-content" class="popover-content elevation">
           <slot></slot>
         </div>
@@ -91,10 +101,16 @@ export function PopoverMixin<T extends StylableLitElement>(
     focusDelay?: number;
 
     @state()
+    _point: Readonly<CSSPoint> | null = null;
+
+    @state()
     _hasPopoverArrow = false;
 
     @state()
     _hasPopoverTarget = false;
+
+    @state()
+    _hasContextMenuTarget = false;
 
     @query("[popover]")
     _popover?: HTMLDivElement;
@@ -208,6 +224,15 @@ export function PopoverMixin<T extends StylableLitElement>(
           >${content}</slot
         >
       `;
+    }
+
+    renderContextMenuTarget(): TemplateResult {
+      return html`<slot
+        name="context-menu-target"
+        ?hidden=${!this._hasContextMenuTarget}
+        @slotchange=${this.#handleContextMenuSlotChange}
+        @contextmenu=${this.#handleContextMenu}
+      ></slot>`;
     }
 
     override showPopover(): void {
@@ -462,6 +487,47 @@ export function PopoverMixin<T extends StylableLitElement>(
 
     #handlePopoverTargetSlotChange(event: Event): void {
       this._hasPopoverTarget = isSlotted(event);
+    }
+
+    setPopoverPosition(point: Readonly<CSSPoint> | null): void {
+      this._point = point;
+    }
+
+    popoverStyleMap(): DirectiveResult<typeof StyleMapDirective> {
+      let x: string | undefined;
+      let y: string | undefined;
+      if (this._point) {
+        x =
+          typeof this._point.x === "number"
+            ? `${this._point.x}px`
+            : this._point.x;
+        y =
+          typeof this._point.y === "number"
+            ? `${this._point.y}px`
+            : this._point.y;
+      }
+      return styleMap({
+        [getVarName("popover.x")]: x,
+        [getVarName("popover.y")]: y,
+      });
+    }
+
+    popoverClassMap(): DirectiveResult<typeof ClassMapDirective> {
+      return classMap({
+        popover: true,
+        manual: !!this._point,
+      });
+    }
+
+    #handleContextMenu(event: MouseEvent): void {
+      event.preventDefault();
+
+      this.setPopoverPosition({ x: event.clientX, y: event.clientY });
+      this.show();
+    }
+
+    #handleContextMenuSlotChange(event: Event): void {
+      this._hasContextMenuTarget = isSlotted(event);
     }
   }
 
