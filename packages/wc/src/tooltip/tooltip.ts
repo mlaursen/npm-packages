@@ -83,17 +83,22 @@ export class Tooltip extends BaseTooltip implements TooltipProperties {
   }
 
   #isOverflown(): boolean {
-    return (
-      !!this._popoverTarget &&
-      this._popoverTarget.assignedElements({ flatten: true }).some(
-        (element) =>
-          isElementClipped(element) ||
-          traverse({
-            root: element,
-            first: true,
-            check: isElementClipped,
-          }),
-      )
+    if (!this._popoverTarget) {
+      return false;
+    }
+
+    if (isElementClipped(this)) {
+      return true;
+    }
+
+    return this._popoverTarget.assignedElements({ flatten: true }).some(
+      (element) =>
+        isElementClipped(element) ||
+        traverse({
+          root: element,
+          first: true,
+          check: isElementClipped,
+        }),
     );
   }
 
