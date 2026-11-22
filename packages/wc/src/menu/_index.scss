@@ -1,0 +1,103 @@
+@use "sass:map";
+
+@use "../utils";
+
+$-tokens-registered: false;
+$-tokens: (
+  background: "palette.surface-container-low",
+  color: "palette.on-surface",
+  elevation: 3,
+
+  max-width: 100%,
+  min-width: 7rem,
+  max-height: 100%,
+  height: fit-content,
+  width: max-content,
+
+  shape: (
+    all: "shape.corner.large",
+
+    start-start: "popover.shape.all",
+    start-end: "popover.shape.all",
+    end-start: "popover.shape.all",
+    end-end: "popover.shape.all",
+  ),
+
+  padding: (
+    all: 0.125rem,
+
+    block-start: "menu.padding.all",
+    block-end: "menu.padding.all",
+    inline-start: "menu.padding.all",
+    inline-end: "menu.padding.all",
+  ),
+);
+
+$-configure-tokens: map.keys($-tokens);
+
+$-base-styles: (
+  "popover.background": "menu.background",
+  "popover.color": "menu.color",
+  "popover.shape.all": "menu.shape.all",
+  "popover.shape.start-start": "menu.shape.start-start",
+  "popover.shape.start-end": "menu.shape.start-end",
+  "popover.shape.end-start": "menu.shape.end-start",
+  "popover.shape.end-end": "menu.shape.end-end",
+  "popover.padding.block-start": "menu.padding.block-start",
+  "popover.padding.block-end": "menu.padding.block-end",
+  "popover.padding.inline-start": "menu.padding.inline-start",
+  "popover.padding.inline-end": "menu.padding.inline-end",
+);
+$-popover-styles: (
+  "elevation.level": "menu.elevation",
+
+  overflow: visible,
+  transform-origin: "var(--_to1, top) var(--_to2, center)",
+);
+
+$-content-styles: (
+  height: "menu.height",
+  max-height: "menu.max-height",
+  min-width: "menu.min-width",
+  overflow: auto,
+  width: "menu.width",
+);
+$-flex-direction-column-styles: (
+  flex-direction: column,
+);
+
+@mixin configure() {
+  @if not $-tokens-registered {
+    $-tokens-registered: true !global;
+    @include utils.register-tokens($tokens: $-tokens, $prefix: "menu");
+  }
+}
+
+@mixin configure-global($overrides: null) {
+  $overrides: utils.get-config-map(list, $overrides, $-configure-tokens);
+  @include configure();
+}
+
+@mixin css-styles {
+  $styles: ();
+  @include utils.css-styles($styles);
+}
+
+@mixin host-styles {
+  $styles: (
+    ":host": $-base-styles,
+    ":host(:not([aria-orientation=horizontal])) .popover-content":
+      $-flex-direction-column-styles,
+    ".popover": $-popover-styles,
+    ".popover-content": $-content-styles,
+    // ".menu": (
+    //   height: 0,
+    // ),
+  );
+  @include utils.host-styles($styles);
+}
+
+@mixin styles {
+  @include css-styles;
+  @include host-styles;
+}

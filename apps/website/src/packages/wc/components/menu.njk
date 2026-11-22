@@ -1,0 +1,108 @@
+---
+layout: docs
+
+eleventyNavigation:
+  key: Menu
+  parent: Home
+
+page:
+  title: Menu
+
+contextMenuActions:
+  - name: Cut
+    icon: content_cut
+    key: X
+  - name: Copy
+    icon: content_copy
+    key: C
+  - name: Paste
+    icon: content_paste
+    key: V
+    disabled: true
+---
+
+<form>
+  <mwc-card style="position: sticky;
+                   top: 4rem;
+                   z-index: 8;
+                   --mwc-box-item-min-size: 12rem">
+    <mwc-box nowrap
+             stacked
+             align="stretch"
+             style="max-height: 40vh;
+                    overflow: auto">
+    </mwc-box>
+  </mwc-card>
+</form>
+<mwc-box full-width>
+  <mwc-menu popover-type="manual" class="static-menu">
+    <mwc-menu-item>
+      Item 1
+    </mwc-menu-item>
+    <mwc-menu-item>
+      Item 2
+    </mwc-menu-item>
+    <mwc-menu-item>
+      Item 3
+    </mwc-menu-item>
+  </mwc-menu>
+</mwc-box>
+<mwc-box stacked align="start">
+  <mwc-menu>
+    <mwc-button slot="popover-target">
+      Click Me
+    </mwc-button>
+    <mwc-menu-item onclick="console.log('hello, world!')">
+      Item 1
+    </mwc-menu-item>
+    <mwc-menu-item>
+      Item 2
+    </mwc-menu-item>
+    <mwc-menu placement="span-bottom-right">
+      <mwc-menu-item slot="popover-target" menu-toggle>
+        Sub menu
+        <mwc-material-symbol slot="end-icon">
+          chevron_right
+        </mwc-material-symbol>
+      </mwc-menu-item>
+      <mwc-menu-item>
+        Sub Item 1
+      </mwc-menu-item>
+      <mwc-menu-item>
+        Sub Item 2
+      </mwc-menu-item>
+      <mwc-menu-item>
+        Sub Item 3
+      </mwc-menu-item>
+    </mwc-menu>
+    <mwc-menu-item onclick="return false">
+      Item 3
+    </mwc-menu-item>
+    <div>
+      <div role="button" tabindex="-1">Focusable!</div>
+    </div>
+  </mwc-menu>
+  <mwc-menu>
+    <mwc-text-field slot="context-menu-target" placeholder="There's some text here.">
+    </mwc-text-field>
+    {% for action in contextMenuActions %}
+      <mwc-menu-item {{ "disabled" if action.disabled}}>
+        <mwc-material-symbol slot="start-icon" size="small">
+          {{ action.icon }}
+        </mwc-material-symbol>
+        {{ action.name }}
+        <shortcut-keys keys="mod+{{ action.key }}" slot="end-icon">
+        <mwc-material-symbol aria-label="command" slot="command" style="font-size: 1em;">
+          keyboard_command_key
+        </mwc-material-symbol>
+        </shortcut-keys>
+      </mwc-menu-item>
+    {% endfor %}
+  </mwc-menu>
+</mwc-box>
+{% css "local" %}
+{% include "css/wc/menu.css" %}
+{% endcss %}
+{% js "defer" %}
+{% include "scripts/shortcut-keys.js" %}
+{% endjs %}

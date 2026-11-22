@@ -21,6 +21,8 @@ import "./link/define.js";
 import "./list-item/define.js";
 import "./list/define.js";
 import "./material-symbol/define.js";
+import "./menu-item/define.js";
+import "./menu/define.js";
 import "./object-fit/define.js";
 import "./palette/define.js";
 import "./radio-group/define.js";

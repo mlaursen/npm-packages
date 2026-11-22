@@ -51,6 +51,7 @@
 @use "sr-only";
 @use "skeleton";
 @use "toast";
+@use "menu";
 
 @mixin configure(
   $output: null,
@@ -103,7 +104,8 @@
   $copy-to-clipboard: null,
   $sr-only: null,
   $skeleton: null,
-  $toast: null
+  $toast: null,
+  $menu: null
 ) {
   @include utils.configure-setup(
     $output: $output,
@@ -159,4 +161,5 @@
   @include sr-only.configure-global($sr-only);
   @include skeleton.configure-global($skeleton);
   @include toast.configure-global($toast);
+  @include menu.configure-global($menu);
 }

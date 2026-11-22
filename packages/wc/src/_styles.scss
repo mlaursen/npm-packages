@@ -36,6 +36,7 @@
 @use "sr-only";
 @use "skeleton";
 @use "toast";
+@use "menu";
 
 @mixin styles {
   @include palette.styles;
@@ -79,4 +80,5 @@
   @include sr-only.styles;
   @include skeleton.styles;
   @include toast.styles;
+  @include menu.styles;
 }

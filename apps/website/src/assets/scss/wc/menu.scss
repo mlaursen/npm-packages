@@ -1,0 +1,11 @@
+@use "@mlaursen/wc" as *;
+@use "configure-website";
+
+$styles: (
+  ".static-menu::part(popover)": (
+    display: block,
+    position: static,
+  ),
+);
+
+@include map-to-styles($styles);
