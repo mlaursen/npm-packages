@@ -195,9 +195,42 @@ export const icon = {
   sizes: defaultSizes,
 };
 
+/** @type {import("@mlaursen/wc").ListItemAlign[]} */
+const listItemAligns = ["start", "center", "end"];
 export const listItem = {
+  /** @type {(import("@mlaursen/wc").ListItemSize)[]} **/
+  sizes: ["auto", ...defaultSizes],
+
   /** @type {(import("@mlaursen/wc").ListItemShape)[]} **/
   shapes: defaultShapes,
+
+  startAdornments: /** @type {const} */ ([
+    "none",
+    "icon",
+    "avatar",
+    "image",
+    "video",
+  ]),
+  endAdornments: /** @type {const} */ ([
+    "none",
+    "icon",
+    "avatar",
+    "image",
+    "video",
+    "text",
+  ]),
+  textVariants: /** @type {const} */ (["label", "overline", "supporting-text"]),
+
+  toggles: /** @type {const} */ ([
+    "disabled",
+    "selected",
+    "fullWidth",
+    "maxWidth",
+  ]),
+
+  aligns: listItemAligns,
+  startAdornmentAligns: listItemAligns,
+  endAdornmentAligns: listItemAligns,
 };
 
 export const checkbox = {

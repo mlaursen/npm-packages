@@ -1,10 +1,25 @@
 @use "sass:map";
 
 @use "../utils";
+@use "../interaction";
 @use "../typography";
 
 $-tokens-registered: false;
 $-tokens: (
+  background: "palette.surface",
+  background-opacity: 1,
+  color: "palette.on-surface",
+  color-opacity: 1,
+  align-items: center,
+
+  gap: "spacing.medium",
+  padding: (
+    block-start: 0.625rem,
+    block-end: 0.625rem,
+    inline-start: "spacing.large",
+    inline-end: "spacing.large",
+  ),
+
   shape: (
     all: "list-item.shape.round",
     square: "shape.corner.none",
@@ -15,118 +30,184 @@ $-tokens: (
     end-start: "list-item.shape.all",
     end-end: "list-item.shape.all",
   ),
-  background: "palette.surface",
-  color: "palette.on-surface",
-  gap: "spacing.medium",
-  padding: (
-    block-start: "spacing(0.625)",
-    block-end: "spacing(0.625)",
-    inline-start: "spacing.large",
-    inline-end: "spacing.large",
+
+  height: auto,
+  small: (
+    size: 3.5rem,
+    supporting-text: (
+      line-clamp: 1,
+    ),
+  ),
+  medium: (
+    size: 4.5rem,
+    supporting-text: (
+      line-clamp: 1,
+    ),
+  ),
+  large: (
+    size: 5.5rem,
+    supporting-text: (
+      line-clamp: 2,
+    ),
   ),
 
-  disabled: (
-    shape: "shape.corner.extra-small",
+  supporting-text: (
+    color: "palette.on-surface-variant",
+    line-clamp: none,
   ),
-  hovered: (
-    shape: (
-      round: "shape.corner.medium",
-      square: "shape.corner.none",
-    ),
+  end-text: (
+    color: "palette.on-surface-variant",
+  ),
+  overline: (
+    color: "palette.on-surface-variant",
   ),
 
   icon: (
-    size: "icon.small.size",
+    color: "palette.on-surface-variant",
+    size: null,
+    default-size: "icon.small.size",
   ),
   avatar: (
-    // probably avatar.small.size once implemented
-    size: 2.5rem,
+    size: null,
+    default-size: "avatar.medium.size",
   ),
   image: (
-    height: 3.5rem,
-    width: 3.5rem,
+    height: null,
+    width: null,
+
+    default-height: 3.5rem,
+    default-width: 3.5rem,
   ),
   video: (
-    height: "list-item.video.small.height",
-    width: "list-item.video.small.width",
+    height: null,
+    width: null,
+
+    default-height: "list-item.video.small.height",
+    default-width: "list-item.video.small.width",
 
     small: (
-      height: 3.5rem,
-      width: 6.25rem,
+      height: null,
+      width: null,
+
+      default-height: 3.5rem,
+      default-width: 6.25rem,
     ),
     large: (
-      height: 4rem,
-      width: 7.125rem,
+      height: null,
+      width: null,
+
+      default-height: 4rem,
+      default-width: 7.125rem,
     ),
   ),
 
   start: (
+    align-self: null,
     size: auto,
+
     icon: (
-      size: "list-item.icon.size",
+      size: "list-item.icon.default-size",
     ),
     avatar: (
-      size: "list-item.avatar.size",
+      size: "list-item.avatar.default-size",
     ),
     image: (
-      height: "list-item.image.height",
-      width: "list-item.image.width",
+      height: "list-item.image.default-height",
+      width: "list-item.image.default-width",
     ),
     video: (
-      height: "list-item.video.height",
-      width: "list-item.video.width",
+      height: "list-item.video.default-height",
+      width: "list-item.video.default-width",
     ),
   ),
   end: (
+    align-self: null,
     size: auto,
+
     icon: (
-      size: "list-item.icon.size",
+      size: "list-item.icon.default-size",
     ),
     avatar: (
-      size: "list-item.avatar.size",
+      size: "list-item.avatar.default-size",
     ),
     image: (
-      height: "list-item.image.height",
-      width: "list-item.image.width",
+      height: "list-item.image.default-height",
+      width: "list-item.image.default-width",
     ),
     video: (
-      height: "list-item.video.height",
-      width: "list-item.video.width",
+      height: "list-item.video.default-height",
+      width: "list-item.video.default-width",
+    ),
+  ),
+
+  disabled: (
+    color: "palette.on-surface",
+    color-opacity: 0.38,
+  ),
+
+  selected: (
+    background: "palette.secondary-container",
+    color: "palette.on-secondary-container",
+
+    supporting-text: (
+      color: currentcolor,
+    ),
+    end-text: (
+      color: currentcolor,
+    ),
+    overline: (
+      color: currentcolor,
     ),
   ),
 );
 
 $-configure-tokens: map.keys($-tokens);
 
+$-alignments: (start, center, end);
+$-start-alignments: (start, center, end);
+$-end-alignments: (start, center, end);
+
 $-base-styles: (
-  background: "list-item.background",
-  color: "list-item.color",
   display: flex,
   font: typography.typescale(body-large),
 );
 $-round-styles: (
   "list-item.shape.all": "list-item.shape.round",
 );
-$-round-hovered-styles: (
-  "list-item.shape.all": "list-item.hovered.shape.round",
-);
 $-square-styles: (
   "list-item.shape.all": "list-item.shape.square",
 );
-$-square-hovered-styles: (
-  "list-item.shape.all": "list-item.hovered.shape.square",
+
+$-color-opacity-styles: (
+  opacity: "list-item.color-opacity",
 );
+$-disabled-styles: utils.remap-variants(
+  list-item,
+  disabled,
+  map.get($-tokens, disabled)
+);
+$-selected-styles: utils.remap-variants(
+  list-item,
+  selected,
+  map.get($-tokens, selected)
+);
+$-hovered-styles: ();
 
 $-base-content-styles: (
-  align-items: center,
+  align-items: "list-item.align-items",
+  background:
+    utils.get-rgb-var("list-item.background", "list-item.background-opacity"),
   border-end-end-radius: "list-item.shape.end-end",
   border-end-start-radius: "list-item.shape.end-start",
   border-start-end-radius: "list-item.shape.start-end",
   border-start-start-radius: "list-item.shape.start-start",
   box-sizing: border-box,
+  color: utils.get-rgb-var("list-item.color", "list-item.color-opacity"),
   display: grid,
   grid-template-areas: '"start content end"',
   grid-template-columns: '"list-item.start.size" 1fr "list-item.end.size"',
+  grid-template-rows: minmax(0, 1fr),
+  height: "list-item.height",
   padding-block-end: "list-item.padding.block-end",
   padding-block-start: "list-item.padding.block-start",
   padding-inline-end: "list-item.padding.inline-end",
@@ -136,7 +217,26 @@ $-base-content-styles: (
 );
 
 $-content-styles: (
+  align-items: flex-start,
+  display: flex,
+  flex-direction: column,
   grid-area: content,
+  justify-content: center,
+  min-height: 0,
+  min-width: 0,
+  overflow: hidden,
+);
+$-icon-styles: (
+  color: "list-item.icon.color",
+  size: "list-item.icon.size",
+);
+$-image-styles: (
+  height: "list-item.image.height",
+  width: "list-item.image.width",
+);
+$-video-styles: (
+  height: "list-item.video.height",
+  width: "list-item.video.width",
 );
 
 $-adornment-styles: (
@@ -150,6 +250,7 @@ $-start-styles: (
   "list-item.image.width": "list-item.start.image.width",
   "list-item.video.height": "list-item.start.video.height",
   "list-item.video.width": "list-item.start.video.width",
+  align-self: "list-item.start.align-self",
   grid-area: start,
   margin-inline-end: "list-item.gap",
 );
@@ -160,26 +261,51 @@ $-end-styles: (
   "list-item.image.width": "list-item.end.image.width",
   "list-item.video.height": "list-item.end.video.height",
   "list-item.video.width": "list-item.end.video.width",
+  align-self: "list-item.end.align-self",
   grid-area: end,
   margin-inline-start: "list-item.gap",
 );
 
-$-secondary-text-styles: (
-  font: typography.typescale(body-medium),
+$-small-styles: (
+  "list-item.height": "list-item.small.size",
+  "list-item.supporting-text.line-clamp":
+    "list-item.small.supporting-text.line-clamp",
 );
-$-trailing-text-styles: (
-  font: typography.typescale(label-small),
+$-medium-styles: (
+  "list-item.height": "list-item.medium.size",
+  "list-item.supporting-text.line-clamp":
+    "list-item.medium.supporting-text.line-clamp",
 );
-$-overline-text-styles: (
-  font: typography.typescale(label-small),
+$-large-styles: (
+  "list-item.height": "list-item.large.size",
+  "list-item.supporting-text.line-clamp":
+    "list-item.large.supporting-text.line-clamp",
 );
 
-// $-avatar-styles: (
-//   font: typography.typescale(title-medium),
-// );
-// $-icon-styles: ();
-// $-leading-avatar-styles: $-avatar-styles;
-// $-trailing-avatar-styles: $-avatar-styles;
+$-supporting-text-styles: (
+  color:
+    utils.get-rgb-var(
+      "list-item.supporting-text.color",
+      "list-item.color-opacity"
+    ),
+  font: typography.typescale(body-medium),
+);
+$-supporting-text-clamp-styles: (
+  -webkit-box-orient: vertical,
+  -webkit-line-clamp: "list-item.supporting-text.line-clamp",
+  display: -webkit-box,
+  overflow: hidden,
+);
+
+$-end-text-styles: (
+  color: "list-item.end-text.color",
+  font: typography.typescale(label-small),
+);
+$-overline-styles: (
+  color:
+    utils.get-rgb-var("list-item.overline.color", "list-item.color-opacity"),
+  font: typography.typescale(label-small),
+);
 
 $-focused-styles: ();
 $-disable-padding-inline-start: (
@@ -203,33 +329,78 @@ $-disable-padding-inline-start: (
   @include utils.css-styles($styles);
 }
 
+@function -alignments($alignments, $variant, $is-host) {
+  $styles: ();
+  $variant: utils.validate(
+    (start, content, end),
+    $variant,
+    "list-item alignment variant"
+  );
+
+  $attr: "align";
+  @if $variant == start or $variant == end {
+    $attr: "align-#{$variant}-adornment";
+  }
+
+  @each $align in $alignments {
+    $selector: "&--#{$attr}";
+    @if $is-host {
+      $selector: ":host([#{$attr}=#{$align}])";
+    }
+    $property: "list-item.align-items";
+    @if $variant == start or $variant == end {
+      $property: "list-item.#{$variant}.align-self";
+    }
+
+    $styles: map.set(
+      $styles,
+      $selector,
+      (
+        #{$property}: $align,
+      )
+    );
+  }
+
+  @return $styles;
+}
+
 @mixin host-styles {
   $styles: (
     ":host": $-base-styles,
+    ":host([size=small])": $-small-styles,
+    ":host([size=medium])": $-medium-styles,
+    ":host([size=large])": $-large-styles,
     ":host([shape=round])": $-round-styles,
     ":host([shape=square])": $-square-styles,
-    "@media (hover: hover) and (pointer: fine)": (
-      ":host([shape=round]:hover)": $-round-hovered-styles,
-      ":host([shape=square]:hover)": $-square-hovered-styles,
-    ),
+    ":host([selected]:not(#{interaction.$is-disabled}))": $-selected-styles,
+    "host-hover": $-hovered-styles,
     ".state-layer-target": $-base-content-styles,
     ".state-layer-target:focus-visible": $-focused-styles,
+    ":host(#{interaction.$is-disabled})": $-disabled-styles,
 
+    ".overline": $-overline-styles,
+    ".end-text": $-end-text-styles,
+    ".supporting-text": $-supporting-text-styles,
+    ":host(:not([disable-line-clamp])) ::slotted([slot=supporting-text])":
+      $-supporting-text-clamp-styles,
+
+    ".start, .end": $-color-opacity-styles,
     ".start, .end, .image, .video": $-adornment-styles,
     ".start": $-start-styles,
     ".content": $-content-styles,
     ".end": $-end-styles,
-    ".image": (
-      height: "list-item.image.height",
-      width: "list-item.image.width",
-    ),
-    ".video": (
-      height: "list-item.video.height",
-      width: "list-item.video.width",
-    ),
-
+    ".icon": $-icon-styles,
+    ".image": $-image-styles,
+    ".video": $-video-styles,
     ":host([has-start-video])": $-disable-padding-inline-start,
   );
+  $styles: utils.deep-merge(
+    $styles,
+    -alignments($-alignments, content, true),
+    -alignments($-start-alignments, start, true),
+    -alignments($-end-alignments, end, true)
+  );
+
   @include utils.host-styles($styles);
 }
 

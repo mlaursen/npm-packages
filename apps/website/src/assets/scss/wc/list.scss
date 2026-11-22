@@ -2,14 +2,15 @@
 @use "configure-website";
 
 $styles: (
-  ".divider": (
-    margin-block: "spacing.large",
-  ),
   ".fake-video": (
-    // background: "palette.surface-container-high",
-    // color: "palette.on-surface-variant",
     height: 3.5rem,
     width: 6.25rem,
+  ),
+  ".full-width": (
+    width: 100%,
+  ),
+  ".max-width": (
+    max-width: 18rem,
   ),
 );
 

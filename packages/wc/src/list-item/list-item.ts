@@ -10,7 +10,14 @@ import { PASS_THROUGH_LINK_PROPS } from "../link/constants.js";
 import { handleKeyboardClickEvent } from "../utils/keyboard.js";
 import { isSlotted } from "../utils/slots.js";
 import styles from "./list-item-styles.js";
-import type { ListItemProperties, ListItemShape } from "./types.js";
+import type {
+  ListItemAlign,
+  ListItemAlignEndAdornment,
+  ListItemAlignStartAdornment,
+  ListItemProperties,
+  ListItemShape,
+  ListItemSize,
+} from "./types.js";
 
 const BaseListItem = InteractionMixin(InternalsMixin(LitElement), true);
 
@@ -29,10 +36,22 @@ export class ListItem extends BaseListItem implements ListItemProperties {
   override interaction: InteractionDirection = "inward";
 
   @property({ reflect: true })
+  size: ListItemSize = "auto";
+
+  @property({ reflect: true })
   shape: ListItemShape = "round";
 
-  @property({ type: Boolean })
+  @property({ type: Boolean, reflect: true })
   selected = false;
+
+  @property({ reflect: true })
+  align: ListItemAlign | null = null;
+
+  @property({ reflect: true, attribute: "align-start-adornment" })
+  alignStartAdornment: ListItemAlignStartAdornment | null = null;
+
+  @property({ reflect: true, attribute: "align-end-adornment" })
+  alignEndAdornment: ListItemAlignEndAdornment | null = null;
 
   @property()
   rel?: string;
@@ -82,6 +101,9 @@ export class ListItem extends BaseListItem implements ListItemProperties {
   @state()
   _hasEndVideo = false;
 
+  @state()
+  _hasEndText = false;
+
   constructor() {
     super();
 
@@ -100,13 +122,9 @@ export class ListItem extends BaseListItem implements ListItemProperties {
     return html`
       ${this.#renderAdornmentSlot("start")}
       <div part="content" class="content">
-        <mwc-typography variant="label" size="small" color="on-surface-variant"
-          ><slot name="overline"></slot
-        ></mwc-typography>
+        <slot name="overline" class="overline"></slot>
         <slot></slot>
-        <mwc-typography variant="body" size="medium" color="on-surface-variant"
-          ><slot name="supporting-text"></slot
-        ></mwc-typography>
+        <slot name="supporting-text" class="supporting-text"></slot>
       </div>
       ${this.#renderAdornmentSlot("end")}
     `;
@@ -129,12 +147,18 @@ export class ListItem extends BaseListItem implements ListItemProperties {
       hasVideo = this._hasEndVideo;
     }
 
-    const hidden = !hasIcon && !hasAvatar && !hasImage && !hasVideo;
+    const hidden =
+      !hasIcon &&
+      !hasAvatar &&
+      !hasImage &&
+      !hasVideo &&
+      (placement === "start" || !this._hasEndText);
 
     return html`
       <slot name="${placement}" class="${placement}" ?hidden=${hidden}>
         <slot
           name="${placement}-icon"
+          class="icon"
           ?hidden=${!hasIcon}
           @slotchange=${this.#handleSlotChange}
         ></slot>
@@ -155,8 +179,22 @@ export class ListItem extends BaseListItem implements ListItemProperties {
           ?hidden=${!hasVideo}
           @slotchange=${this.#handleSlotChange}
         ></slot>
+        ${this.#renderEndText(placement === "end")}
       </slot>
     `;
+  }
+
+  #renderEndText(rendered: boolean): TemplateResult | null {
+    if (!rendered) {
+      return null;
+    }
+
+    return html`<slot
+      name="end-text"
+      class="end-text"
+      ?hidden=${!this._hasEndText}
+      @slotchange=${this.#handleSlotChange}
+    ></slot>`;
   }
 
   protected renderLink(): TemplateResult {
@@ -234,7 +272,8 @@ export class ListItem extends BaseListItem implements ListItemProperties {
       | "_hasEndIcon"
       | "_hasEndAvatar"
       | "_hasEndImage"
-      | "_hasEndVideo";
+      | "_hasEndVideo"
+      | "_hasEndText";
     switch (slotName) {
       case "start-icon":
         name = "_hasStartIcon";
@@ -259,6 +298,9 @@ export class ListItem extends BaseListItem implements ListItemProperties {
         break;
       case "end-video":
         name = "_hasEndVideo";
+        break;
+      case "end-text":
+        name = "_hasEndText";
         break;
       default:
         return;
