@@ -94,7 +94,7 @@
     "concurrently": "^10.0.7",
     "css-declaration-sorter": "^7.4.0",
     "esbuild": "^0.28.2",
-    "glob": "^14.0.5",
+    "glob": "^14.0.6",
     "happy-dom": "^21.0.4",
     "lightningcss": "^1.32.0",
     "oxfmt": "^0.78.0",
