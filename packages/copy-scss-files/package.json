@@ -34,7 +34,7 @@
   "dependencies": {
     "@mlaursen/node-utils": "workspace:*",
     "chokidar": "^6.0.0",
-    "glob": "^14.0.5"
+    "glob": "^14.0.6"
   },
   "devDependencies": {
     "@mlaursen/oxlint-config": "workspace:*",
