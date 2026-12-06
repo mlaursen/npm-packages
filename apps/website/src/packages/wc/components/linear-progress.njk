@@ -44,16 +44,16 @@ toggles:
           <span slot="label">Buffer</span>
         </mwc-text-field>
       </mwc-box>
-      <mwc-typography id="variant-title" variant="title" margin="none">
-        <h4>Variant</h4>
+      <mwc-typography id="color-title" variant="title" margin="none">
+        <h4>Color</h4>
       </mwc-typography>
-      <mwc-radio-group aria-labelledby="variant-title">
+      <mwc-radio-group aria-labelledby="color-title">
         <mwc-box padding="inline" stacked align="start">
-          {% for value in progress.variants %}
+          {% for value in progress.colors %}
             <mwc-typography>
               <label>
                 <mwc-box padding="none" inline>
-                  <mwc-radio name="variant"
+                  <mwc-radio name="color"
                              value="{{ value }}"
                              required
                              {{ "checked" if value == "primary" }}>

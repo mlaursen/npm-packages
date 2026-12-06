@@ -78,10 +78,10 @@ $-disable-gap-styles: (
 @mixin host-styles {
   $styles: (
     ":host": $-base-styles,
-    ":host([variant=primary])": $-primary-styles,
-    ":host([variant=secondary])": $-secondary-styles,
-    ":host([variant=tertiary])": $-tertiary-styles,
-    ":host([variant=error])": $-error-styles,
+    ":host([color=primary])": $-primary-styles,
+    ":host([color=secondary])": $-secondary-styles,
+    ":host([color=tertiary])": $-tertiary-styles,
+    ":host([color=error])": $-error-styles,
     ":host([paused])": $-paused-styles,
     ":host([disable-gap])": $-disable-gap-styles,
   );

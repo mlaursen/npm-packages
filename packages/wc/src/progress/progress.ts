@@ -5,7 +5,7 @@ import { property } from "lit/decorators.js";
 import { InternalsMixin } from "../internals-mixin/internals-mixin.js";
 import { MarginMixin } from "../margin/margin-mixin.js";
 import styles from "./progress-styles.js";
-import type { ProgressProperties, ProgressVariant } from "./types.js";
+import type { ProgressProperties, ProgressColor } from "./types.js";
 
 // NOTE: do not use the `AriaMixin` since this does not require the disabled states
 const BaseProgress = InternalsMixin(LitElement);
@@ -22,7 +22,7 @@ export class Progress extends BaseStyledProgress implements ProgressProperties {
   override role = "progressbar" as const;
 
   @property({ reflect: true })
-  variant: ProgressVariant = "primary";
+  color: ProgressColor = "primary";
 
   @property({ type: Number })
   min = 0;

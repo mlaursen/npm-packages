@@ -2,15 +2,15 @@ import type { OverridableStringUnion } from "@mlaursen/utils";
 
 import type { MarginProperties } from "../margin/types.js";
 
-export interface ProgressVariantOverrides {}
-export type DefaultProgressVariant =
+export interface ProgressColorOverrides {}
+export type DefaultProgressColor =
   | "primary"
   | "secondary"
   | "tertiary"
   | "error";
-export type ProgressVariant = OverridableStringUnion<
-  DefaultProgressVariant,
-  ProgressVariantOverrides
+export type ProgressColor = OverridableStringUnion<
+  DefaultProgressColor,
+  ProgressColorOverrides
 >;
 
 export interface ProgressProperties extends MarginProperties {
@@ -19,7 +19,7 @@ export interface ProgressProperties extends MarginProperties {
   /**
    * @defaultValue `"primary"`
    */
-  variant: ProgressVariant;
+  color: ProgressColor;
 
   /**
    * NOTE: This should not be changed. See {@link value} for a reason why and

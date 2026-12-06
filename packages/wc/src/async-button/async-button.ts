@@ -3,7 +3,7 @@ import { property } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 
 import { Button } from "../button/button.js";
-import type { ProgressVariant } from "../progress/types.js";
+import type { ProgressColor } from "../progress/types.js";
 import { dispatchAsyncEvent } from "../utils/dispatch-async-event.js";
 import styles from "./async-button-styles.js";
 import { AsyncClickEvent } from "./events.js";
@@ -81,8 +81,8 @@ export class AsyncButton extends Button implements AsyncButtonProperties {
   @property({ attribute: "progress-label" })
   progressLabel = "Loading";
 
-  @property({ attribute: "progress-variant" })
-  progressVariant?: ProgressVariant;
+  @property({ attribute: "progress-color" })
+  progressColor?: ProgressColor;
 
   #setAriaDisabled = false;
   #setDisabled = false;
@@ -131,13 +131,13 @@ export class AsyncButton extends Button implements AsyncButtonProperties {
         <slot name="circular">
           <mwc-circular-progress
             aria-label=${this.progressLabel}
-            variant=${ifDefined(this.progressVariant)}
+            color=${ifDefined(this.progressColor)}
           ></mwc-circular-progress>
         </slot>
         <slot name="linear">
           <mwc-linear-progress
             aria-label=${this.progressLabel}
-            variant=${ifDefined(this.progressVariant)}
+            color=${ifDefined(this.progressColor)}
           ></mwc-linear-progress>
         </slot>
       </span>

@@ -1,7 +1,7 @@
 import type { OverridableStringUnion } from "@mlaursen/utils";
 
 import type { ButtonProperties } from "../button/types.js";
-import type { ProgressVariant } from "../progress/types.js";
+import type { ProgressColor } from "../progress/types.js";
 
 export interface AsyncButtonVariantOverrides {}
 export type DefaultAsyncButtonVariant =
@@ -51,7 +51,7 @@ export interface AsyncButtonProperties extends ButtonProperties {
   progressLabel: string;
 
   /**
-   * Pass through attribute to set the progress variant
+   * Pass through attribute to set the progress color
    */
-  progressVariant?: ProgressVariant;
+  progressColor?: ProgressColor;
 }

@@ -318,8 +318,8 @@ export const popover = {
 };
 
 export const progress = {
-  /** @type {import("@mlaursen/wc").ProgressVariant[]} */
-  variants: ["primary", "secondary", "tertiary", "error"],
+  /** @type {import("@mlaursen/wc").ProgressColor[]} */
+  colors: ["primary", "secondary", "tertiary", "error"],
 
   linear: {
     /** @type {import("@mlaursen/wc").LinearProgressSize[]} */
