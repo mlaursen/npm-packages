@@ -66,8 +66,7 @@ $-force-added: ();
 }
 
 @function parse-possibly-nested-token-vars($value, $short-names) {
-  @if meta.type-of($value) !=
-    string or not
+  @if meta.type-of($value) != string or not
     string.index($value, ".") or
     (not string.index($value, " ") and not string.index($value, '("'))
   {

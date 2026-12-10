@@ -33,12 +33,12 @@
   "devDependencies": {
     "@mlaursen/oxlint-config": "workspace:*",
     "@rollup/plugin-node-resolve": "^16.0.3",
-    "@types/node": "^26.6.6",
-    "concurrently": "^10.0.7",
-    "oxfmt": "^0.78.0",
-    "oxlint": "^1.93.0",
-    "rollup": "^4.68.2",
-    "rollup-plugin-swc3": "^0.12.1",
+    "@types/node": "^26.6.11",
+    "concurrently": "^10.1.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "rollup": "^4.70.2",
+    "rollup-plugin-swc3": "^0.12.3",
     "typescript": "^6.0.3"
   }
 }

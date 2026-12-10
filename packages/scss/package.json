@@ -57,23 +57,23 @@
     "dev": "concurrently 'pnpm build-types-watch' 'pnpm build-dist-watch'"
   },
   "dependencies": {
-    "postcss": "^8.5.31",
-    "postcss-selector-parser": "^7.1.7",
-    "sass": "^1.106.1"
+    "postcss": "^8.5.34",
+    "postcss-selector-parser": "^7.2.1",
+    "sass": "^1.109.0"
   },
   "devDependencies": {
     "@mlaursen/oxlint-config": "workspace:*",
     "@mlaursen/simple-docs": "workspace:*",
     "@rollup/plugin-node-resolve": "^16.0.3",
-    "@types/node": "^26.6.6",
-    "@vitest/coverage-v8": "^5.1.0",
-    "concurrently": "^10.0.7",
-    "oxfmt": "^0.78.0",
-    "oxlint": "^1.93.0",
-    "rollup": "^4.68.2",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "concurrently": "^10.1.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "rollup": "^4.70.2",
     "rollup-plugin-dts": "^6.5.1",
-    "rollup-plugin-swc3": "^0.12.1",
+    "rollup-plugin-swc3": "^0.12.3",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   }
 }

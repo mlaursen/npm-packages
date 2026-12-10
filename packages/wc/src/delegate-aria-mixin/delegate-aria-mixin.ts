@@ -17,7 +17,7 @@ export function DelegateAriaMixin<
   T extends LitConstructorWithObservedAttributes,
 >(Base: T): LitElementWithDelegateAriaProperties<T> {
   class DelegateAriaElement extends Base {
-    static override get observedAttributes() {
+    static override get observedAttributes(): string[] {
       return [...super.observedAttributes, ...ARIA_ATTRIBUTES];
     }
 

@@ -85,7 +85,5 @@ closeWithValueButton.addEventListener("click", () => {
 });
 
 clearLogsButton.addEventListener("click", () => {
-  while (logs.lastChild) {
-    logs.lastChild.remove();
-  }
+  logs.replaceChildren();
 });

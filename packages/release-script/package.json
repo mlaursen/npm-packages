@@ -52,25 +52,25 @@
     "dev": "concurrently 'pnpm build-types-watch' 'pnpm build-dist-watch'"
   },
   "dependencies": {
-    "@changesets/cli": "^3.0.3",
-    "@inquirer/confirm": "^6.1.1",
-    "@inquirer/input": "^5.1.2",
-    "@inquirer/rawlist": "^5.3.1",
+    "@changesets/cli": "^3.1.0",
+    "@inquirer/confirm": "^7.0.0",
+    "@inquirer/input": "^6.0.0",
+    "@inquirer/rawlist": "^6.0.0",
     "@mlaursen/node-utils": "workspace:*",
     "@octokit/core": "^7.0.8"
   },
   "devDependencies": {
     "@mlaursen/oxlint-config": "workspace:*",
     "@rollup/plugin-node-resolve": "^16.0.3",
-    "@types/node": "^26.6.6",
-    "@vitest/coverage-v8": "^5.1.0",
-    "concurrently": "^10.0.7",
-    "oxfmt": "^0.78.0",
-    "oxlint": "^1.93.0",
-    "rollup": "^4.68.2",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "concurrently": "^10.1.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "rollup": "^4.70.2",
     "rollup-plugin-dts": "^6.5.1",
-    "rollup-plugin-swc3": "^0.12.1",
+    "rollup-plugin-swc3": "^0.12.3",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   }
 }
